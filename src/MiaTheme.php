@@ -675,6 +675,16 @@ class MiaTheme implements Plugin
     }
 
     /**
+     * Alias for `localeSwitcher()`.
+     *
+     * @param  array<int|string, string>|bool  $locales
+     */
+    public function locales(array|bool $locales = ['en', 'es']): static
+    {
+        return $this->localeSwitcher($locales);
+    }
+
+    /**
      * The languages the switcher offers, as `code => label`. Empty when the
      * switcher is off.
      *
