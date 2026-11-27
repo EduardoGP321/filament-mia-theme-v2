@@ -16,11 +16,9 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Vite;
 use Illuminate\Support\HtmlString;
 use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\LoginLayout;
 use JohnRivera7\FilamentMia\Enums\Roundness;
 use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
 use JohnRivera7\FilamentMia\Http\Middleware\ApplyLocale;
-use JohnRivera7\FilamentMia\Pages\LoginStudio;
 use JohnRivera7\FilamentMia\Pages\PageBuilder;
 use JohnRivera7\FilamentMia\Pages\ThemeCustomizer;
 use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
@@ -94,41 +92,6 @@ class MiaTheme implements Plugin
 
     protected ?string $preset = null;
 
-    protected LoginLayout $loginLayout;
-
-    protected ?string $loginTagline;
-
-    protected ?string $loginHeading = null;
-
-    protected bool $loginCardGlass = false;
-
-    protected bool $loginShowLogo = true;
-
-    protected string $loginBgType = 'gradient';
-
-    protected ?string $loginBgImage = null;
-
-    protected float $loginBgOpacity = 0.85;
-
-    protected bool $loginGrain = true;
-
-    protected string $loginGlassLevel = 'none';
-
-    protected string $loginHeaderAlign = 'center';
-
-    protected string $loginMobileBehavior = 'stack';
-
-    protected bool $loginStudio = false;
-
-    /** @var (Closure(): bool)|null */
-    protected ?Closure $loginStudioAuthorization = null;
-
-    protected string|UnitEnum|null $loginStudioNavigationGroup = null;
-
-    protected ?int $loginStudioNavigationSort = null;
-
-    protected string|BackedEnum|null $loginStudioNavigationIcon = null;
-
     /** @var array<string> */
     protected array $viteStylesheets = [];
 
@@ -194,21 +157,6 @@ class MiaTheme implements Plugin
         $this->topbarStyle = $config['topbar_style'] ?? 'glass';
         $this->tableStriped = (bool) ($config['tables']['striped'] ?? false);
         $this->cardBorderStyle = (string) ($config['cards']['border_style'] ?? 'hairline');
-        $this->loginLayout = LoginLayout::fromValue($config['login']['layout'] ?? LoginLayout::Card);
-        $this->loginTagline = $config['login']['tagline'] ?? null;
-        $this->loginHeading = isset($config['login']['heading']) ? (string) $config['login']['heading'] : null;
-        $this->loginCardGlass = (bool) ($config['login']['card_glass'] ?? false);
-        $this->loginShowLogo = (bool) ($config['login']['show_logo'] ?? true);
-        $this->loginBgType = (string) ($config['login']['bg_type'] ?? 'gradient');
-        $this->loginBgImage = isset($config['login']['bg_image']) ? (string) $config['login']['bg_image'] : null;
-        $this->loginBgOpacity = (float) ($config['login']['bg_opacity'] ?? 0.85);
-        $this->loginGrain = (bool) ($config['login']['grain'] ?? true);
-        $this->loginGlassLevel = (string) ($config['login']['glass_level'] ?? 'none');
-        $this->loginHeaderAlign = (string) ($config['login']['header_align'] ?? 'center');
-        $this->loginMobileBehavior = (string) ($config['login']['mobile_behavior'] ?? 'stack');
-        $this->loginStudio = (bool) ($config['login_studio']['enabled'] ?? false);
-        $this->loginStudioNavigationGroup = $config['login_studio']['navigation_group'] ?? null;
-        $this->loginStudioNavigationSort = $config['login_studio']['navigation_sort'] ?? 99;
         $this->viteStylesheets = (array) ($config['vite_stylesheets'] ?? []);
         $this->viteBuildDirectory = $config['vite_build_directory'] ?? null;
 
@@ -248,10 +196,6 @@ class MiaTheme implements Plugin
 
         if ($this->customizer) {
             $panel->pages([ThemeCustomizer::class]);
-        }
-
-        if ($this->loginStudio) {
-            $panel->pages([LoginStudio::class]);
         }
 
         if ($this->pageBuilder) {
@@ -306,38 +250,12 @@ class MiaTheme implements Plugin
             topbarStyle: $this->topbarStyle,
             tableStriped: $this->tableStriped,
             cardBorderStyle: $this->cardBorderStyle,
-            loginCardGlass: $this->loginStudio ? $this->loginCardGlass : false,
-            loginShowLogo: $this->loginStudio ? $this->loginShowLogo : true,
         ))->render();
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::STYLES_AFTER,
             fn (): HtmlString => new HtmlString($css),
         );
-
-        /*
-         * Marcador de composición y escenario de marca para la pantalla de acceso.
-         * Solo se inyecta si loginStudio está activado en el panel.
-         */
-        if ($this->loginStudio) {
-            FilamentView::registerRenderHook(
-                PanelsRenderHook::SIMPLE_LAYOUT_START,
-                fn (): View => view('filament-mia::login-stage', [
-                    'layout' => $this->loginLayout,
-                    'tagline' => $this->loginTagline,
-                    'heading' => $this->loginHeading,
-                    'cardGlass' => $this->loginCardGlass,
-                    'showLogo' => $this->loginShowLogo,
-                    'bgType' => $this->loginBgType,
-                    'bgImage' => $this->loginBgImage,
-                    'bgOpacity' => $this->loginBgOpacity,
-                    'grain' => $this->loginGrain,
-                    'glassLevel' => $this->loginGlassLevel,
-                    'headerAlign' => $this->loginHeaderAlign,
-                    'mobileBehavior' => $this->loginMobileBehavior,
-                ]),
-            );
-        }
 
         if ($this->viteStylesheets !== []) {
             $stylesheets = $this->viteStylesheets;
@@ -487,21 +405,6 @@ class MiaTheme implements Plugin
         return $this;
     }
 
-    /**
-     * Choose how the screens shown before sign-in are composed.
-     *
-     * Five compositions are available, and they differ in staging rather than
-     * in identity: where the form sits and what occupies the rest of the
-     * viewport changes, the palette and the type pairing do not. The setting
-     * covers the whole authentication flow, so a panel does not change shape
-     * between signing in and answering a multi-factor challenge.
-     *
-     *     ->loginLayout('split')
-     *     ->loginLayout(LoginLayout::Split)
-     *
-     * Accepted values: card | split | bleed | editorial | portal.
-     * Defaults to `card`.
-     */
     public function tableStriped(bool $striped = true): static
     {
         $this->tableStriped = $striped;
@@ -512,48 +415,6 @@ class MiaTheme implements Plugin
     public function cardBorderStyle(string $style): static
     {
         $this->cardBorderStyle = $style;
-
-        return $this;
-    }
-
-    public function loginLayout(LoginLayout|string $layout): static
-    {
-        $this->loginLayout = LoginLayout::fromValue($layout);
-
-        return $this;
-    }
-
-    /**
-     * A line of copy for the brand stage.
-     *
-     * Only the `split` and `editorial` compositions have somewhere to put it;
-     * the others ignore it. Trimmed to a single line and capped, because it
-     * shares its space with type set at display size.
-     */
-    public function loginTagline(?string $tagline): static
-    {
-        $this->loginTagline = $tagline;
-
-        return $this;
-    }
-
-    public function loginHeading(?string $heading): static
-    {
-        $this->loginHeading = $heading;
-
-        return $this;
-    }
-
-    public function loginCardGlass(bool $cardGlass = true): static
-    {
-        $this->loginCardGlass = $cardGlass;
-
-        return $this;
-    }
-
-    public function loginShowLogo(bool $showLogo = true): static
-    {
-        $this->loginShowLogo = $showLogo;
 
         return $this;
     }
@@ -652,57 +513,6 @@ class MiaTheme implements Plugin
     public function getCustomizerNavigationIcon(): string|BackedEnum|null
     {
         return $this->customizerNavigationIcon;
-    }
-
-    public function loginStudio(bool $condition = true): static
-    {
-        $this->loginStudio = $condition;
-
-        return $this;
-    }
-
-    public function loginStudioAuthorization(Closure $callback): static
-    {
-        $this->loginStudioAuthorization = $callback;
-
-        return $this;
-    }
-
-    public function loginStudioNavigation(
-        string|UnitEnum|null $group = null,
-        ?int $sort = null,
-        string|BackedEnum|null $icon = null,
-    ): static {
-        $this->loginStudioNavigationGroup = $group;
-        $this->loginStudioNavigationSort = $sort;
-        $this->loginStudioNavigationIcon = $icon;
-
-        return $this;
-    }
-
-    public function isLoginStudioAuthorized(): bool
-    {
-        if (! $this->loginStudio) {
-            return false;
-        }
-
-        return ($this->loginStudioAuthorization === null)
-            || (bool) ($this->loginStudioAuthorization)();
-    }
-
-    public function getLoginStudioNavigationGroup(): string|UnitEnum|null
-    {
-        return $this->loginStudioNavigationGroup ?? $this->customizerNavigationGroup;
-    }
-
-    public function getLoginStudioNavigationSort(): ?int
-    {
-        return $this->loginStudioNavigationSort ?? ($this->customizerNavigationSort ? $this->customizerNavigationSort + 1 : 99);
-    }
-
-    public function getLoginStudioNavigationIcon(): string|BackedEnum|null
-    {
-        return $this->loginStudioNavigationIcon;
     }
 
     /**
@@ -943,18 +753,6 @@ class MiaTheme implements Plugin
             topbarStyle: $this->topbarStyle,
             tableStriped: $this->tableStriped,
             cardBorderStyle: $this->cardBorderStyle,
-            loginLayout: $this->loginLayout,
-            loginTagline: $this->loginTagline,
-            loginHeading: $this->loginHeading,
-            loginCardGlass: $this->loginCardGlass,
-            loginShowLogo: $this->loginShowLogo,
-            loginBgType: $this->loginBgType,
-            loginBgImage: $this->loginBgImage,
-            loginBgOpacity: $this->loginBgOpacity,
-            loginGrain: $this->loginGrain,
-            loginGlassLevel: $this->loginGlassLevel,
-            loginHeaderAlign: $this->loginHeaderAlign,
-            loginMobileBehavior: $this->loginMobileBehavior,
             preset: $this->preset,
         );
     }
@@ -984,18 +782,6 @@ class MiaTheme implements Plugin
         $this->topbarStyle = $settings->topbarStyle;
         $this->tableStriped = $settings->tableStriped;
         $this->cardBorderStyle = $settings->cardBorderStyle;
-        $this->loginLayout = $settings->loginLayout;
-        $this->loginTagline = $settings->loginTagline;
-        $this->loginHeading = $settings->loginHeading;
-        $this->loginCardGlass = $settings->loginCardGlass;
-        $this->loginShowLogo = $settings->loginShowLogo;
-        $this->loginBgType = $settings->loginBgType;
-        $this->loginBgImage = $settings->loginBgImage;
-        $this->loginBgOpacity = $settings->loginBgOpacity;
-        $this->loginGrain = $settings->loginGrain;
-        $this->loginGlassLevel = $settings->loginGlassLevel;
-        $this->loginHeaderAlign = $settings->loginHeaderAlign;
-        $this->loginMobileBehavior = $settings->loginMobileBehavior;
 
         return $this;
     }

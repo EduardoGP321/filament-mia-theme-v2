@@ -40,8 +40,6 @@ class PreviewSheet
             topbarStyle: $this->settings->topbarStyle,
             tableStriped: $this->settings->tableStriped,
             cardBorderStyle: $this->settings->cardBorderStyle,
-            loginCardGlass: $this->settings->loginCardGlass,
-            loginShowLogo: $this->settings->loginShowLogo,
         );
 
         return sprintf(

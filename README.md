@@ -376,8 +376,6 @@ php artisan vendor:publish --tag=filament-mia-config
 | [`darkMode()`](#darkmode) | `true` | `dark_mode` |
 | [`sidebarWidth()`](#sidebarwidth) | `17rem` | `sidebar_width` |
 | [`viteStylesheets()`](#vitestylesheets) | `[]` | `vite_stylesheets` `vite_build_directory` |
-| [`loginLayout()`](#loginlayout) | `card` | `login.layout` |
-| [`loginTagline()`](#logintagline) | `null` | `login.tagline` |
 | [`customizer()`](#customizer) | `false` | `customizer.enabled` |
 | [`customizerAuthorization()`](#customizerauthorization) | `null` — anyone who can reach the panel | — |
 | [`customizerNavigation()`](#customizernavigation) | ungrouped | `customizer.navigation_group` `customizer.navigation_sort` |
@@ -591,40 +589,6 @@ put in the file.
 
 ```php
 MiaTheme::make()->viteStylesheets('resources/css/filament/admin/utilities.css')
-```
-
-#### `loginLayout()`
-
-```php
-public function loginLayout(LoginLayout|string $layout): static
-```
-
-Which of the five [sign-in compositions](#sign-in-compositions) the panel uses.
-Accepts a case of `JohnRivera7\FilamentMia\Enums\LoginLayout` or its string
-value: `card`, `split`, `bleed`, `editorial`, `portal`. Anything else throws
-`InvalidThemeOption` at boot.
-
-The setting covers the whole authentication flow — sign-in, registration,
-password reset and the multi-factor challenge — so a panel does not change
-shape halfway through logging in.
-
-```php
-MiaTheme::make()->loginLayout('split')
-```
-
-#### `loginTagline()`
-
-```php
-public function loginTagline(?string $tagline): static
-```
-
-A line of copy for the brand stage. Only the `split` and `editorial`
-compositions have somewhere to put it; the others ignore it. Whitespace is
-collapsed to a single line and the value is capped at 120 characters, because
-it shares its space with type set at display size.
-
-```php
-MiaTheme::make()->loginLayout('split')->loginTagline('Client work, kept in one place.')
 ```
 
 #### `customizer()`

@@ -35,8 +35,6 @@ class TokenSheet
         protected string $topbarStyle = 'glass',
         protected bool $tableStriped = false,
         protected string $cardBorderStyle = 'hairline',
-        protected bool $loginCardGlass = false,
-        protected bool $loginShowLogo = true,
     ) {}
 
     public function render(): string
@@ -156,34 +154,6 @@ class TokenSheet
             );
         }
 
-        $loginCardGlassCss = '';
-        if ($this->loginCardGlass) {
-            $loginCardGlassCss = sprintf(
-                ' %s .fi-simple-main { ' .
-                    'background-color: color-mix(in oklab, var(--mia-canvas, #fdfbf7) 78%%, transparent) !important; ' .
-                    'backdrop-filter: blur(16px) saturate(160%%) !important; ' .
-                    '-webkit-backdrop-filter: blur(16px) saturate(160%%) !important; ' .
-                    'border: 1px solid color-mix(in oklab, var(--gray-950, #030712) 8%%, transparent) !important; ' .
-                    'box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important; ' .
-                    '} ' .
-                    '.dark %s .fi-simple-main { ' .
-                    'background-color: color-mix(in oklab, var(--gray-900, #111827) 78%%, transparent) !important; ' .
-                    'border-color: color-mix(in oklab, white 10%%, transparent) !important; ' .
-                    '}',
-                $selector,
-                $selector,
-            );
-        }
-
-        $loginLogoCss = '';
-        if (! $this->loginShowLogo) {
-            $loginLogoCss = sprintf(
-                ' %s .fi-simple-header .fi-logo, %s .fi-mia-login-stage-logo { display: none !important; }',
-                $selector,
-                $selector,
-            );
-        }
-
         $tableStripedCss = '';
         if ($this->tableStriped) {
             $tableStripedCss = sprintf(
@@ -275,7 +245,7 @@ class TokenSheet
         );
 
         return sprintf(
-            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s%s%s',
+            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s',
             $selector,
             $this->declarations($this->lightTokens()),
             $selector,
@@ -288,8 +258,6 @@ class TokenSheet
             $sidebarCss,
             $sidebarWidthCss,
             $topbarCss,
-            $loginCardGlassCss,
-            $loginLogoCss,
             $tableStripedCss,
             $cardBorderCss,
             $tableContainerResetCss,

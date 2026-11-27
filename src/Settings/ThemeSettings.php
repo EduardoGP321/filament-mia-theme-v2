@@ -3,7 +3,6 @@
 namespace JohnRivera7\FilamentMia\Settings;
 
 use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\LoginLayout;
 use JohnRivera7\FilamentMia\Enums\Roundness;
 use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
 use JohnRivera7\FilamentMia\Support\ColorValidator;
@@ -23,8 +22,6 @@ class ThemeSettings
 {
     /**
      * @param  string|null  $neutralColor  Null keeps the curated warm ramp.
-     * @param  string|null  $loginTagline  Shown only by the compositions that
-     *                                     stage the brand separately.
      */
     final public function __construct(
         public readonly string $accentColor,
@@ -41,23 +38,11 @@ class ThemeSettings
         public readonly Density $density,
         public readonly float $elevation,
         public readonly bool $motion,
-        public readonly LoginLayout $loginLayout,
-        public readonly ?string $loginTagline,
         public readonly string $sidebarWidth = '18rem',
         public readonly string $sidebarStyle = 'transparent',
         public readonly string $topbarStyle = 'glass',
         public readonly bool $tableStriped = false,
         public readonly string $cardBorderStyle = 'hairline',
-        public readonly ?string $loginHeading = null,
-        public readonly bool $loginCardGlass = false,
-        public readonly bool $loginShowLogo = true,
-        public readonly string $loginBgType = 'gradient',
-        public readonly ?string $loginBgImage = null,
-        public readonly float $loginBgOpacity = 0.85,
-        public readonly bool $loginGrain = true,
-        public readonly string $loginGlassLevel = 'none',
-        public readonly string $loginHeaderAlign = 'center',
-        public readonly string $loginMobileBehavior = 'stack',
         public readonly ?string $preset = null,
     ) {}
 
@@ -95,12 +80,6 @@ class ThemeSettings
             density: Density::fromValue($values['density'] ?? $fallback->density),
             elevation: max(0.0, min(2.0, (float) ($values['elevation'] ?? $fallback->elevation))),
             motion: (bool) ($values['motion'] ?? $fallback->motion),
-            loginLayout: LoginLayout::fromValue($values['login_layout'] ?? $fallback->loginLayout),
-            loginTagline: static::normaliseTagline(
-                array_key_exists('login_tagline', $values)
-                    ? $values['login_tagline']
-                    : $fallback->loginTagline,
-            ),
             sidebarWidth: (string) ($values['sidebar_width'] ?? $fallback->sidebarWidth ?? '18rem'),
             sidebarStyle: (string) ($values['sidebar_style'] ?? $fallback->sidebarStyle ?? 'transparent'),
             topbarStyle: (string) ($values['topbar_style'] ?? $fallback->topbarStyle ?? 'glass'),
@@ -108,16 +87,6 @@ class ThemeSettings
             cardBorderStyle: in_array($values['card_border_style'] ?? null, ['hairline', 'frameless'], true)
                 ? $values['card_border_style']
                 : ($fallback->cardBorderStyle ?? 'hairline'),
-            loginHeading: array_key_exists('login_heading', $values) ? ($values['login_heading'] ? (string) $values['login_heading'] : null) : $fallback->loginHeading,
-            loginCardGlass: (bool) ($values['login_card_glass'] ?? $fallback->loginCardGlass ?? false),
-            loginShowLogo: (bool) ($values['login_show_logo'] ?? $fallback->loginShowLogo ?? true),
-            loginBgType: (string) ($values['login_bg_type'] ?? $fallback->loginBgType ?? 'gradient'),
-            loginBgImage: array_key_exists('login_bg_image', $values) ? ($values['login_bg_image'] ? (string) $values['login_bg_image'] : null) : $fallback->loginBgImage,
-            loginBgOpacity: (float) ($values['login_bg_opacity'] ?? $fallback->loginBgOpacity ?? 0.85),
-            loginGrain: (bool) ($values['login_grain'] ?? $fallback->loginGrain ?? true),
-            loginGlassLevel: (string) ($values['login_glass_level'] ?? $fallback->loginGlassLevel ?? ($values['login_card_glass'] ?? false ? 'frosted' : 'none')),
-            loginHeaderAlign: (string) ($values['login_header_align'] ?? $fallback->loginHeaderAlign ?? 'center'),
-            loginMobileBehavior: (string) ($values['login_mobile_behavior'] ?? $fallback->loginMobileBehavior ?? 'stack'),
             preset: array_key_exists('preset', $values)
                 ? ($values['preset'] && in_array($values['preset'], Presets::names(), true) ? $values['preset'] : Presets::match($values))
                 : ($fallback->preset ?? Presets::match($values)),
@@ -152,23 +121,11 @@ class ThemeSettings
             density: Density::fromValue($config['density'] ?? Density::Comfortable),
             elevation: (float) ($config['elevation'] ?? 1.0),
             motion: (bool) ($config['motion'] ?? true),
-            loginLayout: LoginLayout::fromValue($config['login']['layout'] ?? LoginLayout::Card),
-            loginTagline: static::normaliseTagline($config['login']['tagline'] ?? null),
             sidebarWidth: (string) ($config['sidebar_width'] ?? '18rem'),
             sidebarStyle: (string) ($config['sidebar_style'] ?? 'transparent'),
             topbarStyle: (string) ($config['topbar_style'] ?? 'glass'),
             tableStriped: (bool) ($config['tables']['striped'] ?? false),
             cardBorderStyle: (string) ($config['cards']['border_style'] ?? 'hairline'),
-            loginHeading: isset($config['login']['heading']) ? (string) $config['login']['heading'] : null,
-            loginCardGlass: (bool) ($config['login']['card_glass'] ?? false),
-            loginShowLogo: (bool) ($config['login']['show_logo'] ?? true),
-            loginBgType: (string) ($config['login']['bg_type'] ?? 'gradient'),
-            loginBgImage: isset($config['login']['bg_image']) ? (string) $config['login']['bg_image'] : null,
-            loginBgOpacity: (float) ($config['login']['bg_opacity'] ?? 0.85),
-            loginGrain: (bool) ($config['login']['grain'] ?? true),
-            loginGlassLevel: (string) ($config['login']['glass_level'] ?? 'none'),
-            loginHeaderAlign: (string) ($config['login']['header_align'] ?? 'center'),
-            loginMobileBehavior: (string) ($config['login']['mobile_behavior'] ?? 'stack'),
             preset: null,
         );
     }
@@ -194,42 +151,12 @@ class ThemeSettings
             'density' => $this->density->value,
             'elevation' => $this->elevation,
             'motion' => $this->motion,
-            'login_layout' => $this->loginLayout->value,
-            'login_tagline' => $this->loginTagline,
             'sidebar_width' => $this->sidebarWidth,
             'sidebar_style' => $this->sidebarStyle,
             'topbar_style' => $this->topbarStyle,
             'table_striped' => $this->tableStriped,
             'card_border_style' => $this->cardBorderStyle,
-            'login_heading' => $this->loginHeading,
-            'login_card_glass' => $this->loginCardGlass,
-            'login_show_logo' => $this->loginShowLogo,
-            'login_bg_type' => $this->loginBgType,
-            'login_bg_image' => $this->loginBgImage,
-            'login_bg_opacity' => $this->loginBgOpacity,
-            'login_grain' => $this->loginGrain,
-            'login_glass_level' => $this->loginGlassLevel,
-            'login_header_align' => $this->loginHeaderAlign,
-            'login_mobile_behavior' => $this->loginMobileBehavior,
         ];
-    }
-
-    /**
-     * A single line of copy, or null.
-     *
-     * Trimmed and capped rather than validated against a pattern: this is the
-     * one setting whose value is prose, and the cap is what keeps a paragraph
-     * pasted into the field from breaking the composition it appears in.
-     */
-    protected static function normaliseTagline(mixed $value): ?string
-    {
-        if (! is_string($value)) {
-            return null;
-        }
-
-        $value = trim(preg_replace('/\s+/u', ' ', $value) ?? '');
-
-        return blank($value) ? null : mb_substr($value, 0, 120);
     }
 
     /**

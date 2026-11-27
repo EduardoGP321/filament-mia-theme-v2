@@ -1,7 +1,7 @@
 {
     "name": "johnrivera7/filament-mia-theme-v2",
     "version": "1.0.0",
-    "description": "A warm, editorial theme and design system for Filament PHP with live customizer and Login Studio.",
+    "description": "A warm, editorial theme and design system for Filament PHP with live customizer.",
     "keywords": [
         "johnrivera7",
         "laravel",
