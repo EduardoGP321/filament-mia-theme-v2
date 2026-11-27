@@ -1,0 +1,10 @@
+/vendor/
+composer.lock
+.phpunit.result.cache
+.env
+*.rar
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
