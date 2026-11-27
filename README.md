@@ -191,11 +191,30 @@ Mía includes themed HTTP error pages for:
 - `500 Server Error`
 - Maintenance Mode
 
-These pages automatically match your panel's fonts and colors. If you wish to customize their Blade views, publish them:
+These pages automatically match your panel's fonts, colors, and presets.
+
+### Publishing Error Views
+
+To customize the views and unlock the interactive UI customizer, publish the error views:
 
 ```bash
 php artisan vendor:publish --tag="filament-mia-errors"
 ```
+
+> [!NOTE]
+> Once you run this command, a dedicated **"Pantallas de Error"** section will automatically appear inside the in-panel **Theme Customizer (Apariencia)**.
+
+### Customizing Errors via UI (Theme Customizer)
+
+When error views are published, authorized users can customize each error screen directly from the panel without modifying code:
+
+- **Error Type Selector:** Switch between `404`, `403`, `419`, and `500`.
+- **Title (Heading) & Body:** Custom copy for each error message.
+- **Heroicon Selector:** Choose any default Filament Heroicon (e.g. magnifying glass, shield, bolt, lock, server, etc.).
+- **Accent & Halo Color:** Custom status color for the circular icon glow.
+- **Action Button Label:** Custom label for the return button (always returns safely to the panel or homepage).
+- **Toggle HTTP Code:** Choose whether to display or hide the numeric HTTP status code.
+- **Live High-Fidelity Preview:** Instant reactive preview with textured canvas, backdrop blur, matching fonts, and live icon switching.
 
 ---
 
@@ -205,7 +224,7 @@ Mía ships with full translations in English and Spanish. You can enable the lan
 
 ```php
 MiaTheme::make()
-    ->locales(['en', 'es']);
+    ->localeSwitcher(['en', 'es']);
 ```
 
 ---

@@ -9,10 +9,13 @@ use Filament\Forms\Components\Field;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Slider;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -100,6 +103,10 @@ class ThemeCustomizer extends Page
         $settings = $this->currentSettings()->toArray();
         $settings['custom_neutral'] = filled($settings['neutral_color'] ?? null);
         $settings['table_striped'] = ! empty($settings['table_striped']) ? 1 : 0;
+        $settings['error_selected_code'] = '404';
+        $settings['error_pages'] = ! empty($settings['error_pages'])
+            ? array_replace_recursive(ThemeSettings::defaultErrorPages(), $settings['error_pages'])
+            : ThemeSettings::defaultErrorPages();
 
         if (empty($settings['preset'])) {
             $settings['preset'] = Presets::match($settings);
@@ -112,18 +119,29 @@ class ThemeCustomizer extends Page
 
     public function form(Schema $schema): Schema
     {
+        $components = [
+            $this->presetSection(),
+            $this->colourSection(),
+            $this->typographySection(),
+            $this->shapeSection(),
+            $this->depthSection(),
+            $this->sidebarSection(),
+            $this->topbarSection(),
+            $this->tableAndCardSection(),
+        ];
+
+        if (static::hasPublishedErrors()) {
+            $components[] = $this->errorsSection();
+        }
+
         return $schema
             ->statePath('data')
-            ->components([
-                $this->presetSection(),
-                $this->colourSection(),
-                $this->typographySection(),
-                $this->shapeSection(),
-                $this->depthSection(),
-                $this->sidebarSection(),
-                $this->topbarSection(),
-                $this->tableAndCardSection(),
-            ]);
+            ->components($components);
+    }
+
+    public static function hasPublishedErrors(): bool
+    {
+        return is_dir(resource_path('views/errors'));
     }
 
     protected function presetSection(): Section
@@ -395,6 +413,83 @@ class ThemeCustomizer extends Page
             ]);
     }
 
+    protected function errorsSection(): Section
+    {
+        $codes = ['404', '403', '419', '500'];
+        $codeSchemas = [];
+
+        foreach ($codes as $code) {
+            $codeSchemas[] = Grid::make(2)
+                ->visible(fn (Get $get) => (string) ($get('error_selected_code') ?? '404') === (string) $code)
+                ->schema([
+                    $this->preview(
+                        TextInput::make("error_pages.{$code}.heading")
+                            ->label('Título de error (Heading)')
+                            ->columnSpan(2)
+                    ),
+                    $this->preview(
+                        Textarea::make("error_pages.{$code}.body")
+                            ->label('Descripción / Mensaje')
+                            ->rows(2)
+                            ->columnSpan(2)
+                    ),
+                    $this->preview(
+                        Select::make("error_pages.{$code}.icon")
+                            ->label('Icono de Filament (Heroicons)')
+                            ->options([
+                                'heroicon-o-magnifying-glass' => 'Lupa (heroicon-o-magnifying-glass)',
+                                'heroicon-o-shield-exclamation' => 'Escudo de alerta (heroicon-o-shield-exclamation)',
+                                'heroicon-o-lock-closed' => 'Candado (heroicon-o-lock-closed)',
+                                'heroicon-o-clock' => 'Reloj (heroicon-o-clock)',
+                                'heroicon-o-exclamation-triangle' => 'Advertencia (heroicon-o-exclamation-triangle)',
+                                'heroicon-o-server-stack' => 'Servidor (heroicon-o-server-stack)',
+                                'heroicon-o-x-circle' => 'Error X (heroicon-o-x-circle)',
+                                'heroicon-o-no-symbol' => 'Prohibido (heroicon-o-no-symbol)',
+                                'heroicon-o-arrow-path' => 'Recargar (heroicon-o-arrow-path)',
+                                'heroicon-o-information-circle' => 'Información (heroicon-o-information-circle)',
+                                'heroicon-o-question-mark-circle' => 'Pregunta (heroicon-o-question-mark-circle)',
+                                'heroicon-o-bolt' => 'Rayo (heroicon-o-bolt)',
+                                'heroicon-o-bug-ant' => 'Bug / Insecto (heroicon-o-bug-ant)',
+                            ])
+                            ->searchable()
+                    ),
+                    $this->preview(
+                        ColorPicker::make("error_pages.{$code}.color")
+                            ->label('Color de estado / acento')
+                    ),
+                    $this->preview(
+                        TextInput::make("error_pages.{$code}.button_text")
+                            ->label('Texto del botón de acción')
+                    ),
+                    $this->preview(
+                        Toggle::make("error_pages.{$code}.show_code")
+                            ->label('Mostrar número de código HTTP')
+                            ->inline(false)
+                    ),
+                ]);
+        }
+
+        return Section::make('Pantallas de Error')
+            ->description('Personaliza el contenido, iconos y colores de las páginas de error HTTP.')
+            ->icon(Heroicon::OutlinedExclamationTriangle)
+            ->collapsible()
+            ->schema([
+                Select::make('error_selected_code')
+                    ->label('Seleccionar tipo de error a personalizar')
+                    ->options([
+                        '404' => '404 — Página no encontrada (Not Found)',
+                        '403' => '403 — Acceso denegado / Prohibido (Forbidden)',
+                        '419' => '419 — Sesión expirada (Page Expired)',
+                        '500' => '500 — Error interno del servidor (Server Error)',
+                    ])
+                    ->default('404')
+                    ->selectablePlaceholder(false)
+                    ->live()
+                    ->afterStateUpdated(fn () => $this->refreshPreview()),
+                ...$codeSchemas,
+            ]);
+    }
+
     /**
      * Make a field drive the preview.
      *
@@ -496,6 +591,8 @@ class ThemeCustomizer extends Page
         $defaults['custom_neutral'] = false;
         $defaults['table_striped'] = ! empty($defaults['table_striped']) ? 1 : 0;
         $defaults['preset'] = Presets::match($defaults);
+        $defaults['error_selected_code'] = '404';
+        $defaults['error_pages'] = ThemeSettings::defaultErrorPages();
 
         $this->form->fill($defaults);
 

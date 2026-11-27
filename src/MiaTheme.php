@@ -92,6 +92,9 @@ class MiaTheme implements Plugin
 
     protected ?string $preset = null;
 
+    /** @var array<string, array<string, mixed>> */
+    protected array $errorPages = [];
+
     /** @var array<string> */
     protected array $viteStylesheets = [];
 
@@ -764,6 +767,7 @@ class MiaTheme implements Plugin
             tableStriped: $this->tableStriped,
             cardBorderStyle: $this->cardBorderStyle,
             preset: $this->preset,
+            errorPages: $this->errorPages,
         );
     }
 
@@ -792,8 +796,25 @@ class MiaTheme implements Plugin
         $this->topbarStyle = $settings->topbarStyle;
         $this->tableStriped = $settings->tableStriped;
         $this->cardBorderStyle = $settings->cardBorderStyle;
+        $this->errorPages = $settings->errorPages;
 
         return $this;
+    }
+
+    /**
+     * Get customized settings for error pages (403, 404, 419, 500).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getErrorSettings(?string $code = null): ?array
+    {
+        $pages = $this->errorPages !== [] ? $this->errorPages : ThemeSettings::defaultErrorPages();
+
+        if ($code === null) {
+            return $pages;
+        }
+
+        return $pages[(string) $code] ?? null;
     }
 
     /**

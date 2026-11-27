@@ -44,6 +44,7 @@ class ThemeSettings
         public readonly bool $tableStriped = false,
         public readonly string $cardBorderStyle = 'hairline',
         public readonly ?string $preset = null,
+        public readonly array $errorPages = [],
     ) {}
 
     /**
@@ -90,6 +91,9 @@ class ThemeSettings
             preset: array_key_exists('preset', $values)
                 ? ($values['preset'] && in_array($values['preset'], Presets::names(), true) ? $values['preset'] : Presets::match($values))
                 : ($fallback->preset ?? Presets::match($values)),
+            errorPages: array_key_exists('error_pages', $values) && is_array($values['error_pages'])
+                ? array_replace_recursive(static::defaultErrorPages(), $values['error_pages'])
+                : ($fallback->errorPages ?? static::defaultErrorPages()),
         );
     }
 
@@ -127,6 +131,7 @@ class ThemeSettings
             tableStriped: (bool) ($config['tables']['striped'] ?? false),
             cardBorderStyle: (string) ($config['cards']['border_style'] ?? 'hairline'),
             preset: null,
+            errorPages: static::defaultErrorPages(),
         );
     }
 
@@ -156,6 +161,54 @@ class ThemeSettings
             'topbar_style' => $this->topbarStyle,
             'table_striped' => $this->tableStriped,
             'card_border_style' => $this->cardBorderStyle,
+            'error_pages' => $this->errorPages,
+        ];
+    }
+
+    /**
+     * Shipped default configurations for error pages (403, 404, 419, 500).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function defaultErrorPages(): array
+    {
+        return [
+            '403' => [
+                'title' => 'Acceso denegado',
+                'heading' => 'No tienes permiso para acceder a esta página',
+                'body' => 'Si consideras que esto es un error, por favor contacta al administrador del sistema.',
+                'icon' => 'heroicon-o-shield-exclamation',
+                'color' => '#C1614F',
+                'show_code' => true,
+                'button_text' => 'Regresar',
+            ],
+            '404' => [
+                'title' => 'Página no encontrada',
+                'heading' => 'No hay nada en esta dirección',
+                'body' => 'La página que buscas no existe o ha sido movida a otra ubicación.',
+                'icon' => 'heroicon-o-magnifying-glass',
+                'color' => '#D9A14E',
+                'show_code' => true,
+                'button_text' => 'Regresar al inicio',
+            ],
+            '419' => [
+                'title' => 'Sesión expirada',
+                'heading' => 'Tu sesión ha expirado por inactividad',
+                'body' => 'Para proteger tus datos, por favor inicia sesión nuevamente.',
+                'icon' => 'heroicon-o-clock',
+                'color' => '#8B9FB0',
+                'show_code' => true,
+                'button_text' => 'Iniciar sesión',
+            ],
+            '500' => [
+                'title' => 'Error del servidor',
+                'heading' => 'Algo salió mal en el servidor',
+                'body' => 'Hemos registrado este error y nuestro equipo técnico lo está revisando.',
+                'icon' => 'heroicon-o-exclamation-triangle',
+                'color' => '#C1614F',
+                'show_code' => true,
+                'button_text' => 'Volver a intentar',
+            ],
         ];
     }
 

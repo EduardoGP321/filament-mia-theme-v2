@@ -358,6 +358,60 @@
                 line-height: 1.65;
             }
 
+            /* Muestra de error de alta fidelidad */
+            .fi-mia-error-preview-canvas {
+                position: relative;
+                padding: 2.25rem 1.25rem;
+                border-radius: var(--mia-radius-2xl, 1rem);
+                border: 1px solid var(--mia-hairline, rgb(0 0 0 / .08));
+                background-color: var(--mia-canvas, #FDFBF7);
+                background-image:
+                    repeating-linear-gradient(0deg, color-mix(in oklab, var(--primary-950, #000) 1.2%, transparent) 0 1px, transparent 1px 5px),
+                    repeating-linear-gradient(90deg, color-mix(in oklab, var(--primary-950, #000) 0.8%, transparent) 0 1px, transparent 1px 5px),
+                    radial-gradient(60% 50% at 22% 18%, color-mix(in oklab, var(--primary-500) 18%, transparent) 0%, transparent 68%),
+                    radial-gradient(55% 45% at 82% 82%, color-mix(in oklab, var(--secondary-500) 14%, transparent) 0%, transparent 70%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .dark .fi-mia-error-preview-canvas {
+                background-color: var(--gray-950, #09090b);
+                background-image:
+                    repeating-linear-gradient(0deg, color-mix(in oklab, white 1%, transparent) 0 1px, transparent 1px 5px),
+                    repeating-linear-gradient(90deg, color-mix(in oklab, white 0.7%, transparent) 0 1px, transparent 1px 5px),
+                    radial-gradient(60% 50% at 22% 18%, color-mix(in oklab, var(--primary-500) 14%, transparent) 0%, transparent 68%),
+                    radial-gradient(55% 45% at 82% 82%, color-mix(in oklab, var(--secondary-500) 10%, transparent) 0%, transparent 70%);
+            }
+
+            .fi-mia-error-preview-card {
+                position: relative;
+                width: 100%;
+                max-width: 21rem;
+                padding: 1.75rem 1.25rem;
+                text-align: center;
+                background-color: color-mix(in oklab, var(--mia-surface, #ffffff) 90%, transparent);
+                border: 1px solid var(--mia-hairline, rgb(0 0 0 / .08));
+                border-radius: var(--mia-radius-3xl, 1.5rem);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), var(--mia-shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.08));
+                backdrop-filter: blur(8px);
+                transition: all 200ms ease;
+            }
+
+            .dark .fi-mia-error-preview-card {
+                background-color: color-mix(in oklab, var(--gray-900, #18181b) 88%, transparent);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--mia-shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.3));
+            }
+
+            .fi-mia-preview-error-mark svg,
+            .fi-mia-preview-error-mark .fi-icon {
+                width: 2.25rem !important;
+                height: 2.25rem !important;
+                stroke: currentColor !important;
+                stroke-width: 1.75 !important;
+            }
+
             .fi-mia-cz-body .fi-mia-hover-card {
                 padding: calc(0.875rem * var(--mia-density, 1)) calc(1.125rem * var(--mia-density, 1)) !important;
                 border: 1px solid var(--mia-hairline, rgb(0 0 0 / .08));
@@ -556,6 +610,77 @@
                                 </div>
                                 <p class="fi-mia-cz-note">Refleja el cebrado y los separadores.</p>
                             </div>
+
+                            @if (\EduardoGP321\FilamentMia\Pages\ThemeCustomizer::hasPublishedErrors())
+                                @php
+                                    $previewIcons = [
+                                        'heroicon-o-magnifying-glass',
+                                        'heroicon-o-shield-exclamation',
+                                        'heroicon-o-lock-closed',
+                                        'heroicon-o-clock',
+                                        'heroicon-o-exclamation-triangle',
+                                        'heroicon-o-server-stack',
+                                        'heroicon-o-x-circle',
+                                        'heroicon-o-no-symbol',
+                                        'heroicon-o-arrow-path',
+                                        'heroicon-o-information-circle',
+                                        'heroicon-o-question-mark-circle',
+                                        'heroicon-o-bolt',
+                                        'heroicon-o-bug-ant',
+                                    ];
+                                @endphp
+                                {{-- Muestra de Pantalla de Error --}}
+                                <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--mia-hairline);">
+                                    <div class="fi-mia-cz-label" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <x-filament::icon icon="heroicon-m-exclamation-triangle" />
+                                            <span>Muestra de Pantalla de Error</span>
+                                        </div>
+                                        <span class="fi-badge fi-color-primary" style="font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: color-mix(in oklab, var(--primary-500) 15%, transparent); color: var(--primary-700);" x-text="'Error ' + ($wire.data.error_selected_code || '404')"></span>
+                                    </div>
+
+                                    <div class="fi-mia-error-preview-canvas"
+                                         x-data="{ get err() { return $wire.data.error_pages?.[String($wire.data.error_selected_code || '404')] || {}; } }">
+                                        <div class="fi-mia-error-preview-card">
+                                            {{-- Halo / Marca circular con icono dinámico --}}
+                                            <div class="fi-mia-preview-error-mark"
+                                                 :style="'width: 5.25rem; height: 5.25rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 16%, transparent); color: ' + (err.color || \'var(--primary-600)\') + '; border: 1.5px solid color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 35%, transparent); box-shadow: 0 0 20px color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 22%, transparent); margin: 0 auto 1.15rem auto; transition: all 0.2s ease;'">
+                                                @foreach ($previewIcons as $pIcon)
+                                                    <div x-show="(err.icon || 'heroicon-o-magnifying-glass') === '{{ $pIcon }}'" style="display: flex; align-items: center; justify-content: center;">
+                                                        <x-filament::icon :icon="$pIcon" />
+                                                    </div>
+                                                @endforeach
+                                            </div>
+
+                                            {{-- Código HTTP --}}
+                                            <template x-if="err.show_code !== false">
+                                                <p style="margin: 0 0 0.45rem 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--gray-500);"
+                                                   x-text="$wire.data.error_selected_code || '404'"></p>
+                                            </template>
+
+                                            {{-- Título / Heading con fuente del tema --}}
+                                            <h3 style="margin: 0; font-family: var(--mia-heading-font, var(--font-serif, Georgia, serif)); font-size: 1.35rem; font-weight: var(--mia-heading-weight, 500); letter-spacing: -0.011em; line-height: 1.18; color: var(--gray-900);"
+                                                class="dark:text-white"
+                                                x-text="err.heading || 'No hay nada en esta dirección'"></h3>
+
+                                            {{-- Descripción / Body --}}
+                                            <p style="margin: 0.65rem auto 0; max-width: 17rem; font-size: 0.8125rem; line-height: 1.5; color: var(--gray-600);"
+                                               class="dark:text-gray-300"
+                                               x-text="err.body || 'La página que buscas no existe o ha sido movida a otra ubicación.'"></p>
+
+                                            {{-- Línea de separación (Hairline rule) --}}
+                                            <hr style="width: 2.75rem; height: 1px; margin: 1.25rem auto; border: 0; background-color: color-mix(in oklab, var(--primary-500) 35%, transparent);">
+
+                                            {{-- Botón de acción con estilo idéntico a la página de error --}}
+                                            <div style="display: flex; justify-content: center;">
+                                                <span style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.25rem; font-size: 0.8125rem; font-weight: 500; border-radius: var(--mia-radius-lg, 0.625rem); color: #ffffff; background-color: var(--primary-600); box-shadow: var(--mia-shadow-sm); cursor: default;"
+                                                      x-text="err.button_text || 'Regresar al inicio'"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="fi-mia-cz-note" style="margin-top: 0.4rem;">Vista previa de alta fidelidad para <code>resource_path('views/errors')</code>.</p>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

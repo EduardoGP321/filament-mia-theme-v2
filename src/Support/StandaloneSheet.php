@@ -35,7 +35,23 @@ class StandaloneSheet
 
     public static function fromConfig(): static
     {
-        return new static(ThemeSettings::defaults());
+        return new static(static::resolveSettings());
+    }
+
+    public static function resolveSettings(): ThemeSettings
+    {
+        try {
+            $panel = filament()->getCurrentOrDefaultPanel();
+            $panelId = $panel?->getId() ?? 'admin';
+            $stored = app(\EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository::class)->get($panelId);
+            if (! empty($stored)) {
+                return ThemeSettings::fromArray($stored);
+            }
+        } catch (\Throwable) {
+            // Silently fall back to defaults
+        }
+
+        return ThemeSettings::defaults();
     }
 
     /**

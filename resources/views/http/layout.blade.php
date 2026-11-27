@@ -25,13 +25,43 @@
 --}}
 @php
     use EduardoGP321\FilamentMia\Support\StandaloneSheet;
+    use EduardoGP321\FilamentMia\MiaTheme;
+    use EduardoGP321\FilamentMia\Settings\ThemeSettings;
 
-    $sheet = StandaloneSheet::fromConfig();
+    $settings = StandaloneSheet::resolveSettings();
+    $sheet = new StandaloneSheet($settings);
 
     $code ??= null;
     $actions ??= [];
     $reference ??= null;
     $refresh ??= null;
+
+    $errorConfig = null;
+    if ($code !== null) {
+        $errorConfig = $settings->errorPages[(string) $code] ?? null;
+        if (! $errorConfig) {
+            try {
+                $errorConfig = MiaTheme::get()->getErrorSettings((string) $code);
+            } catch (\Throwable) {
+                // Theme may not be initialized in console or isolated exception contexts
+            }
+        }
+    }
+
+    if ($errorConfig) {
+        if (! empty($errorConfig['heading'])) {
+            $heading = $errorConfig['heading'];
+        }
+        if (! empty($errorConfig['body'])) {
+            $body = $errorConfig['body'];
+        }
+        if (isset($errorConfig['show_code']) && ! $errorConfig['show_code']) {
+            $code = null;
+        }
+        if (! empty($errorConfig['button_text']) && count($actions) > 0) {
+            $actions[0]['label'] = $errorConfig['button_text'];
+        }
+    }
 
     $direction = __('filament-panels::layout.direction');
     $direction = in_array($direction, ['ltr', 'rtl'], true) ? $direction : 'ltr';
@@ -66,13 +96,44 @@
         <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
         <link rel="stylesheet" href="{{ $sheet->fontUrl() }}">
 
-        <style>{!! $sheet->css() !!}</style>
+        <style>
+            {!! $sheet->css() !!}
+
+            .mia-standalone-mark--custom {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .mia-standalone-mark--custom::after {
+                display: none !important;
+            }
+
+            .mia-standalone-mark--custom svg,
+            .mia-standalone-mark--custom .fi-icon {
+                width: 2.75rem !important;
+                height: 2.75rem !important;
+                stroke: currentColor !important;
+                stroke-width: 1.75 !important;
+            }
+        </style>
     </head>
 
     <body class="mia-standalone">
         <main class="mia-standalone-card">
-            {{-- Decorative: the words below already say what happened. --}}
-            <div class="mia-standalone-mark" aria-hidden="true"></div>
+            @if (! empty($errorConfig['icon']))
+                <div class="mia-standalone-mark mia-standalone-mark--custom"
+                     style="background: color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 16%, transparent);
+                            border: 1.5px solid color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 35%, transparent);
+                            box-shadow: 0 0 24px color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 20%, transparent);
+                            color: {{ $errorConfig['color'] ?? 'var(--primary-600)' }};"
+                     aria-hidden="true">
+                    <x-filament::icon :icon="$errorConfig['icon']" />
+                </div>
+            @else
+                {{-- Decorative: the words below already say what happened. --}}
+                <div class="mia-standalone-mark" aria-hidden="true"></div>
+            @endif
 
             @if (filled($code))
                 <p class="mia-standalone-code">{{ $code }}</p>
