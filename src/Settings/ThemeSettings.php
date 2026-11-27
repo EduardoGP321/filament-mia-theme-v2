@@ -1,11 +1,11 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Settings;
+namespace EduardoGP321\FilamentMia\Settings;
 
-use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\Roundness;
-use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
-use JohnRivera7\FilamentMia\Support\ColorValidator;
+use EduardoGP321\FilamentMia\Enums\Density;
+use EduardoGP321\FilamentMia\Enums\Roundness;
+use EduardoGP321\FilamentMia\Exceptions\InvalidThemeOption;
+use EduardoGP321\FilamentMia\Support\ColorValidator;
 
 /**
  * The subset of the theme that the customiser can edit, as a value object.

@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia;
+namespace EduardoGP321\FilamentMia;
 
 use BackedEnum;
 use Closure;
@@ -15,18 +15,18 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Vite;
 use Illuminate\Support\HtmlString;
-use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\Roundness;
-use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
-use JohnRivera7\FilamentMia\Http\Middleware\ApplyLocale;
-use JohnRivera7\FilamentMia\Pages\PageBuilder;
-use JohnRivera7\FilamentMia\Pages\ThemeCustomizer;
-use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
-use JohnRivera7\FilamentMia\Settings\ThemeSettings;
-use JohnRivera7\FilamentMia\Support\ColorValidator;
-use JohnRivera7\FilamentMia\Support\LocaleLibrary;
-use JohnRivera7\FilamentMia\Support\Palette;
-use JohnRivera7\FilamentMia\Support\TokenSheet;
+use EduardoGP321\FilamentMia\Enums\Density;
+use EduardoGP321\FilamentMia\Enums\Roundness;
+use EduardoGP321\FilamentMia\Exceptions\InvalidThemeOption;
+use EduardoGP321\FilamentMia\Http\Middleware\ApplyLocale;
+use EduardoGP321\FilamentMia\Pages\PageBuilder;
+use EduardoGP321\FilamentMia\Pages\ThemeCustomizer;
+use EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository;
+use EduardoGP321\FilamentMia\Settings\ThemeSettings;
+use EduardoGP321\FilamentMia\Support\ColorValidator;
+use EduardoGP321\FilamentMia\Support\LocaleLibrary;
+use EduardoGP321\FilamentMia\Support\Palette;
+use EduardoGP321\FilamentMia\Support\TokenSheet;
 use UnitEnum;
 
 /**

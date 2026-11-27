@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
 /**
  * The complete stylesheet for a page built with the page builder.

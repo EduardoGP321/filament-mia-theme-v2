@@ -1,10 +1,10 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder;
+namespace EduardoGP321\FilamentMia\PageBuilder;
 
 use Filament\Facades\Filament;
 use Filament\Panel;
-use JohnRivera7\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\MiaTheme;
 
 /**
  * Finds the panel the page builder was switched on in.

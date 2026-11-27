@@ -16,6 +16,6 @@
     'title' => __('filament-mia::http.errors.500.title'),
     'heading' => __('filament-mia::http.errors.500.heading'),
     'body' => __('filament-mia::http.errors.500.body'),
-    'actions' => [\JohnRivera7\FilamentMia\Support\PanelExit::backAction()],
+    'actions' => [\EduardoGP321\FilamentMia\Support\PanelExit::backAction()],
     'reference' => request()->header('X-Request-Id'),
 ])

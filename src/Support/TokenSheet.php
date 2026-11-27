@@ -1,9 +1,9 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
-use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\Roundness;
+use EduardoGP321\FilamentMia\Enums\Density;
+use EduardoGP321\FilamentMia\Enums\Roundness;
 
 /**
  * Renders the theme's runtime custom properties.

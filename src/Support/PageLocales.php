@@ -1,11 +1,11 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
 use Filament\Panel;
-use JohnRivera7\FilamentMia\Http\Controllers\SwitchLocale;
-use JohnRivera7\FilamentMia\MiaTheme;
-use JohnRivera7\FilamentMia\PageBuilder\PageBuilderPanel;
+use EduardoGP321\FilamentMia\Http\Controllers\SwitchLocale;
+use EduardoGP321\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\PageBuilder\PageBuilderPanel;
 
 /**
  * The languages the public page may be read in.

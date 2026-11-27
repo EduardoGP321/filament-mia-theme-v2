@@ -18,7 +18,7 @@
       draft    Whether this is the unpublished draft rather than the live page.
 --}}
 @php
-    use JohnRivera7\FilamentMia\Support\PageSheet;
+    use EduardoGP321\FilamentMia\Support\PageSheet;
 
     $sheet = PageSheet::fromConfig();
 

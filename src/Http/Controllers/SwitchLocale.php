@@ -1,12 +1,12 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Http\Controllers;
+namespace EduardoGP321\FilamentMia\Http\Controllers;
 
 use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use JohnRivera7\FilamentMia\MiaTheme;
-use JohnRivera7\FilamentMia\Support\LocaleStore;
+use EduardoGP321\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\Support\LocaleStore;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**

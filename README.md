@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/mia-avatar-512.png" alt="" width="132" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/mia-avatar-512.png" alt="" width="132" />
 
 # Mía
 
@@ -36,9 +36,9 @@ shipped pre-compiled with no build step.
 
 <div class="filament-hidden" align="center">
 
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/listing-cover.jpg" alt="A warm cream canvas reading A Filament theme that keeps a panel calm, beside the panel itself, a quarterly targets card and the sign-in screen arranged in perspective" width="100%" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/listing-cover.jpg" alt="A warm cream canvas reading A Filament theme that keeps a panel calm, beside the panel itself, a quarterly targets card and the sign-in screen arranged in perspective" width="100%" />
 
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/listing-thumbnail.jpg" alt="The same composition cropped closer for the directory's grid, with the lede and three of the claims dropped so the rest stays legible" width="52%" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/listing-thumbnail.jpg" alt="The same composition cropped closer for the directory's grid, with the lede and three of the claims dropped so the rest stays legible" width="52%" />
 
 </div>
 
@@ -83,24 +83,24 @@ or from the appearance page.
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-card-light-desktop.jpg" alt="The centred card composition in light mode" /></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-split-light-desktop.jpg" alt="The split stage composition in light mode" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-card-light-desktop.jpg" alt="The centred card composition in light mode" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-split-light-desktop.jpg" alt="The split stage composition in light mode" /></td>
 </tr>
 <tr>
 <td><b>Centred card</b><br />A single card on the canvas, over two soft pools of warm light.</td>
 <td><b>Split stage</b><br />Two columns, one of them brand territory in a deep warm field.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-bleed-light-desktop.jpg" alt="The full bleed composition in light mode" /></td>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-editorial-light-desktop.jpg" alt="The editorial composition in light mode" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-bleed-light-desktop.jpg" alt="The full bleed composition in light mode" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-editorial-light-desktop.jpg" alt="The editorial composition in light mode" /></td>
 </tr>
 <tr>
 <td><b>Full bleed</b><br />A warm field to every edge, the panel laid out across the screen on frosted glass.</td>
 <td><b>Editorial</b><br />Asymmetric and print-like, with the facing side left as air.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-portal-light-desktop.jpg" alt="The portal composition in light mode" /></td>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-split-dark-desktop.jpg" alt="The split stage composition in dark mode" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-portal-light-desktop.jpg" alt="The portal composition in light mode" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-split-dark-desktop.jpg" alt="The split stage composition in dark mode" /></td>
 </tr>
 <tr>
 <td><b>Portal</b><br />A narrow, tall column with a brand medallion and no card edge.</td>
@@ -113,9 +113,9 @@ validation error, a phone, a two-step challenge:
 
 <table>
 <tr>
-<td width="25%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-split-light-mobile.jpg" alt="The split stage composition on a phone, with the brand column folded into a banner" /></td>
-<td width="37%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-card-light-desktop-error.jpg" alt="The centred card composition showing a validation error" /></td>
-<td width="38%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/login-two-step-split-dark.jpg" alt="The two-step challenge in the split stage composition, dark mode" /></td>
+<td width="25%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-split-light-mobile.jpg" alt="The split stage composition on a phone, with the brand column folded into a banner" /></td>
+<td width="37%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-card-light-desktop-error.jpg" alt="The centred card composition showing a validation error" /></td>
+<td width="38%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/login-two-step-split-dark.jpg" alt="The two-step challenge in the split stage composition, dark mode" /></td>
 </tr>
 <tr>
 <td><b>Folded</b><br />The brand column becomes a banner.</td>
@@ -128,24 +128,24 @@ validation error, a phone, a two-step challenge:
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-dashboard-light.jpg" alt="A dashboard in light mode: cream canvas, serif headings, stat cards and charts on hairline-bordered surfaces" /></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-dashboard-dark.jpg" alt="The same dashboard in dark mode, in warm espresso and umber rather than cool grey" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-dashboard-light.jpg" alt="A dashboard in light mode: cream canvas, serif headings, stat cards and charts on hairline-bordered surfaces" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-dashboard-dark.jpg" alt="The same dashboard in dark mode, in warm espresso and umber rather than cool grey" /></td>
 </tr>
 <tr>
 <td><b>Dashboard</b><br />Widgets on barely differentiated surfaces, stat figures set in the display serif.</td>
 <td><b>The same, dark</b><br />Espresso and umber, built from the same neutral ramp as the light mode.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-table-light.jpg" alt="A table of projects: tracked caps in the column headings, tabular figures, tinted badges" /></td>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-table-dark.jpg" alt="The same table in dark mode" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-table-light.jpg" alt="A table of projects: tracked caps in the column headings, tabular figures, tinted badges" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-table-dark.jpg" alt="The same table in dark mode" /></td>
 </tr>
 <tr>
 <td><b>Tables</b><br />Column headings in small tracked caps, tabular figures, badges as tinted washes rather than pale pills.</td>
 <td><b>Density is a setting</b><br />Row height and padding follow <code>density()</code>, so the same table can be airy or tight.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-form-light.jpg" alt="An edit form with sections, selects, a date picker and hairline-bordered inputs" /></td>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-charts-dark.jpg" alt="Two chart widgets in dark mode, with grid lines, axes and tick labels in the theme's warm palette" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-form-light.jpg" alt="An edit form with sections, selects, a date picker and hairline-bordered inputs" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-charts-dark.jpg" alt="Two chart widgets in dark mode, with grid lines, axes and tick labels in the theme's warm palette" /></td>
 </tr>
 <tr>
 <td><b>Forms</b><br />Inputs carry a hairline and a soft halo on focus, in place of Filament's ring.</td>
@@ -155,9 +155,9 @@ validation error, a phone, a two-step challenge:
 
 <table>
 <tr>
-<td width="34%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-chart-tooltip-light.jpg" alt="A chart tooltip: a dark warm chip with rounded corners and a small legend swatch" /></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-dashboard-light-mobile.jpg" alt="The dashboard on a phone, with the sidebar collapsed and the widgets stacked" /></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-table-light-mobile.jpg" alt="The projects table on a phone, scrolling horizontally" /></td>
+<td width="34%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-chart-tooltip-light.jpg" alt="A chart tooltip: a dark warm chip with rounded corners and a small legend swatch" /></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-dashboard-light-mobile.jpg" alt="The dashboard on a phone, with the sidebar collapsed and the widgets stacked" /></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-table-light-mobile.jpg" alt="The projects table on a phone, scrolling horizontally" /></td>
 </tr>
 <tr>
 <td><b>Chart tooltip</b><br />The same warm chip as every other tooltip, with corners from <code>roundness()</code>.</td>
@@ -171,7 +171,7 @@ emptied by a search rather than by having nothing in it, which is the version
 that needs a way back rather than a way to start:
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-table-empty-light.jpg" alt="A projects table with a search that matches nothing: an illustrated mark in a warm halo, a heading reading Nothing matches, and an action to show everything again" width="860" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-table-empty-light.jpg" alt="A projects table with a search that matches nothing: an illustrated mark in a warm halo, a heading reading Nothing matches, and an action to show everything again" width="860" />
 </div>
 
 ### When something goes wrong
@@ -183,16 +183,16 @@ navigation around it. [How to turn these on](#error-pages-and-maintenance).
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-error-404-light.jpg" alt="A 404 page: the botanical mark in a warm halo, a serif heading reading There is nothing at this address, and a button labelled Back to Mía" /></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-error-419-dark.jpg" alt="A 419 page in dark mode, reading Your session has expired, with a button labelled Sign in again" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-error-404-light.jpg" alt="A 404 page: the botanical mark in a warm halo, a serif heading reading There is nothing at this address, and a button labelled Back to Mía" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-error-419-dark.jpg" alt="A 419 page in dark mode, reading Your session has expired, with a button labelled Sign in again" /></td>
 </tr>
 <tr>
 <td><b>404</b><br />A missing address. The way back is labelled with the panel's own brand name.</td>
 <td><b>419, dark</b><br />The session is gone, so this one points at the sign-in screen rather than the panel.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-error-403-light.jpg" alt="A 403 page reading You do not have access to this page, with the reason from the authorization exception in place of the generic line" /></td>
-<td><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-error-500-dark.jpg" alt="A 500 page in dark mode reading Something went wrong on our side" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-error-403-light.jpg" alt="A 403 page reading You do not have access to this page, with the reason from the authorization exception in place of the generic line" /></td>
+<td><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-error-500-dark.jpg" alt="A 500 page in dark mode reading Something went wrong on our side" /></td>
 </tr>
 <tr>
 <td><b>403</b><br />When an <code>AuthorizationException</code> carries a message written for the person refused, it replaces the generic line.</td>
@@ -205,8 +205,8 @@ running:
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-maintenance-light.jpg" alt="A maintenance page reading Back shortly, with the eyebrow MAINTENANCE and a line saying to try again in about 15 minutes" /></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-maintenance-dark.jpg" alt="The same maintenance page in dark mode, resolved from the operating system's colour scheme" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-maintenance-light.jpg" alt="A maintenance page reading Back shortly, with the eyebrow MAINTENANCE and a line saying to try again in about 15 minutes" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-maintenance-dark.jpg" alt="The same maintenance page in dark mode, resolved from the operating system's colour scheme" /></td>
 </tr>
 <tr>
 <td><b>Maintenance</b><br /><code>--retry</code> in seconds becomes a sentence rather than a header nobody reads.</td>
@@ -220,9 +220,9 @@ Colour, type, roundness, density and elevation, edited in the panel with a live
 preview. The sign-in composition is chosen here too, and previewed as the real
 layout rather than a diagram of one:
 
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-appearance-login.jpg" alt="The sign-in section of the appearance page, with the five compositions and a live preview of the selected one" width="100%" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-appearance-login.jpg" alt="The sign-in section of the appearance page, with the five compositions and a live preview of the selected one" width="100%" />
 
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/panel-appearance-light.jpg" alt="The appearance page: colour, typography, shape and depth controls beside a specimen of the components they affect" width="100%" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/panel-appearance-light.jpg" alt="The appearance page: colour, typography, shape and depth controls beside a specimen of the components they affect" width="100%" />
 
 ## Project status
 
@@ -265,25 +265,25 @@ application never needs it.
 ## Installation
 
 ```bash
-composer require johnrivera7/filament-mia-theme-v2
+composer require eduardogp321/filament-mia-theme-v2
 ```
 
 <details>
-<summary>Renamed from <code>johnrivera7/filament-mia</code></summary>
+<summary>Renamed from <code>eduardogp321/filament-mia</code></summary>
 <br />
 
-The package was `johnrivera7/filament-mia` up to and including `v0.1.0`, and
+The package was `eduardogp321/filament-mia` up to and including `v0.1.0`, and
 was renamed before it had any installations. If you are one of the few who
 took the old name, change it in `composer.json` and republish the stylesheet,
 which now lands under the new package's directory:
 
 ```bash
-composer remove johnrivera7/filament-mia
-composer require johnrivera7/filament-mia-theme-v2
+composer remove eduardogp321/filament-mia
+composer require eduardogp321/filament-mia-theme-v2
 php artisan filament:assets
 ```
 
-Nothing else changes. The PHP namespace is still `JohnRivera7\FilamentMia`,
+Nothing else changes. The PHP namespace is still `EduardoGP321\FilamentMia`,
 and the config file, the view and translation namespaces, the publish tags and
 the plugin's own identifier are all untouched — so imports, published
 overrides and saved appearance settings carry over as they are.
@@ -297,8 +297,8 @@ overrides and saved appearance settings carry over as they are.
 Until the rename is submitted, add the repository directly:
 
 ```bash
-composer config repositories.filament-mia vcs https://github.com/Johnrivera7/filament-mia-theme-v2
-composer require johnrivera7/filament-mia-theme-v2
+composer config repositories.filament-mia vcs https://github.com/EduardoGP321/filament-mia-theme-v2
+composer require eduardogp321/filament-mia-theme-v2
 ```
 
 </details>
@@ -312,7 +312,7 @@ php artisan filament:assets
 Register the plugin on your panel:
 
 ```php
-use JohnRivera7\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\MiaTheme;
 
 public function panel(Panel $panel): Panel
 {
@@ -326,7 +326,7 @@ Then add the published directory to your `.gitignore`, since it is build output
 that `filament:assets` regenerates:
 
 ```gitignore
-/public/css/johnrivera7
+/public/css/eduardogp321
 ```
 
 > **If your panel calls `->viteTheme(...)`, remove it.** Filament gives
@@ -505,7 +505,7 @@ Accepts `sharp`, `subtle`, `soft` or `round`, or the matching
 retunes every `rounded-*` utility already compiled into the stylesheet.
 
 ```php
-use JohnRivera7\FilamentMia\Enums\Roundness;
+use EduardoGP321\FilamentMia\Enums\Roundness;
 
 MiaTheme::make()->roundness(Roundness::Sharp)
 ```
@@ -908,7 +908,7 @@ application servers, or on a platform with an ephemeral filesystem, bind your
 own repository:
 
 ```php
-use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
+use EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository;
 
 $this->app->singleton(SettingsRepository::class, DatabaseSettingsRepository::class);
 ```
@@ -1078,8 +1078,8 @@ user menu, below the light/dark switch.
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/locale-menu-en.jpg" alt="The user menu open, showing the light/dark switch above English and Español, with English marked as current" /></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/locale-menu-es.jpg" alt="The same panel after choosing Español, with the page, the navigation and Filament's own menu items in Spanish" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/locale-menu-en.jpg" alt="The user menu open, showing the light/dark switch above English and Español, with English marked as current" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/locale-menu-es.jpg" alt="The same panel after choosing Español, with the page, the navigation and Filament's own menu items in Spanish" /></td>
 </tr>
 <tr>
 <td><b>The switcher</b><br />One item per language, in the language's own name, next to the light/dark switch.</td>
@@ -1139,7 +1139,7 @@ sign-in screen itself should set the locale from the URL or the request, which
 is the application's job rather than the theme's.
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/Johnrivera7/filament-mia-theme-v2/main/art/locale-login-es.jpg" alt="The sign-in screen in Spanish, with Filament's own labels translated, after the session was discarded" width="720" />
+<img src="https://raw.githubusercontent.com/EduardoGP321/filament-mia-theme-v2/main/art/locale-login-es.jpg" alt="The sign-in screen in Spanish, with Filament's own labels translated, after the session was discarded" width="720" />
 </div>
 
 ### Adding a language
@@ -1152,7 +1152,7 @@ your own project:
 lang/vendor/filament-mia/fr/customizer.php
 ```
 
-Copy `vendor/johnrivera7/filament-mia-theme-v2/resources/lang/en/customizer.php` as a
+Copy `vendor/eduardogp321/filament-mia-theme-v2/resources/lang/en/customizer.php` as a
 starting point, or publish both bundled languages first:
 
 ```bash
@@ -1230,7 +1230,7 @@ php artisan migrate
 Then switch it on in the panel:
 
 ```php
-use JohnRivera7\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\MiaTheme;
 
 $panel->plugin(
     MiaTheme::make()
@@ -1677,7 +1677,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
-- [John Rivera](https://github.com/Johnrivera7)
+- [Eduardo Palacios](https://github.com/EduardoGP321)
 
 ## License
 

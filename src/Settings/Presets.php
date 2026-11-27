@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Settings;
+namespace EduardoGP321\FilamentMia\Settings;
 
 /**
  * Named starting points for the customiser.

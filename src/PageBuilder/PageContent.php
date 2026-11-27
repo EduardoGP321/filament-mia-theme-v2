@@ -1,10 +1,10 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder;
+namespace EduardoGP321\FilamentMia\PageBuilder;
 
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Database\QueryException;
-use JohnRivera7\FilamentMia\PageBuilder\Models\MiaPage;
+use EduardoGP321\FilamentMia\PageBuilder\Models\MiaPage;
 
 /**
  * Reads a built page, published or draft.

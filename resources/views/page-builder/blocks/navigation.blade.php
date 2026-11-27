@@ -1,6 +1,6 @@
 @php
     use Illuminate\Support\Facades\Storage;
-    use JohnRivera7\FilamentMia\Support\PageLocales;
+    use EduardoGP321\FilamentMia\Support\PageLocales;
 
     /** @var array<string, mixed> $data */
 

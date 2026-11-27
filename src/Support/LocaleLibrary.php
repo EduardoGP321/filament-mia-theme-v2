@@ -1,8 +1,8 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
-use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
+use EduardoGP321\FilamentMia\Exceptions\InvalidThemeOption;
 use Locale;
 
 /**

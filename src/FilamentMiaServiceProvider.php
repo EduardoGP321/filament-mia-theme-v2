@@ -1,19 +1,19 @@
 <?php
 
-namespace JohnRivera7\FilamentMia;
+namespace EduardoGP321\FilamentMia;
 
 use Filament\Support\Assets\Theme;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Route;
-use JohnRivera7\FilamentMia\Http\Controllers\RenderPage;
-use JohnRivera7\FilamentMia\Http\Controllers\SwitchLocale;
-use JohnRivera7\FilamentMia\Http\Middleware\ApplyLocale;
-use JohnRivera7\FilamentMia\PageBuilder\PageBuilderPanel;
-use JohnRivera7\FilamentMia\PageBuilder\PageContent;
-use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
-use JohnRivera7\FilamentMia\Settings\FileSettingsRepository;
+use EduardoGP321\FilamentMia\Http\Controllers\RenderPage;
+use EduardoGP321\FilamentMia\Http\Controllers\SwitchLocale;
+use EduardoGP321\FilamentMia\Http\Middleware\ApplyLocale;
+use EduardoGP321\FilamentMia\PageBuilder\PageBuilderPanel;
+use EduardoGP321\FilamentMia\PageBuilder\PageContent;
+use EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository;
+use EduardoGP321\FilamentMia\Settings\FileSettingsRepository;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -81,7 +81,7 @@ class FilamentMiaServiceProvider extends PackageServiceProvider
         /*
          * The second argument is the Composer package name, which is what
          * Filament turns into the directory it publishes into and the URL it
-         * emits — `public/css/johnrivera7/filament-mia-theme/mia.css`. It
+         * emits — `public/css/eduardogp321/filament-mia-theme-v2/mia.css`. It
          * tracks the package name rather than `static::$name`, which names the
          * theme's own resources instead: the config file, the view and
          * translation namespaces and the publish tags all stay `filament-mia`,
@@ -89,7 +89,7 @@ class FilamentMiaServiceProvider extends PackageServiceProvider
          */
         FilamentAsset::register([
             Theme::make('mia', __DIR__ . '/../resources/dist/mia.css'),
-        ], 'johnrivera7/filament-mia-theme-v2');
+        ], 'eduardogp321/filament-mia-theme-v2');
 
         $this->registerLocaleRoute();
         $this->registerPageRoutes();

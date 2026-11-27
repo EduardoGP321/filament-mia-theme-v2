@@ -16,7 +16,7 @@
       main    Whether this block opens the page's main landmark.
 --}}
 @php
-    use JohnRivera7\FilamentMia\PageBuilder\BlockCatalog;
+    use EduardoGP321\FilamentMia\PageBuilder\BlockCatalog;
 
     $chrome = [
         // The navigation bar is not a section: it has no surface, no vertical

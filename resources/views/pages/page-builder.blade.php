@@ -1,5 +1,5 @@
 @php
-    use JohnRivera7\FilamentMia\Pages\PageBuilder;
+    use EduardoGP321\FilamentMia\Pages\PageBuilder;
 
     $icons = [
         'mobile' => 'heroicon-m-device-phone-mobile',

@@ -1,8 +1,8 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
-use JohnRivera7\FilamentMia\Settings\ThemeSettings;
+use EduardoGP321\FilamentMia\Settings\ThemeSettings;
 
 /**
  * The complete set of custom properties for one settings record.

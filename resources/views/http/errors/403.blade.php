@@ -27,5 +27,5 @@
     'title' => __('filament-mia::http.errors.403.title'),
     'heading' => __('filament-mia::http.errors.403.heading'),
     'body' => $isGeneric ? __('filament-mia::http.errors.403.body') : $reason,
-    'actions' => [\JohnRivera7\FilamentMia\Support\PanelExit::backAction()],
+    'actions' => [\EduardoGP321\FilamentMia\Support\PanelExit::backAction()],
 ])

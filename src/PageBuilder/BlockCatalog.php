@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder;
+namespace EduardoGP321\FilamentMia\PageBuilder;
 
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;

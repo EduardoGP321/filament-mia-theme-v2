@@ -24,7 +24,7 @@
       refresh    Seconds until the page reloads itself, or null.
 --}}
 @php
-    use JohnRivera7\FilamentMia\Support\StandaloneSheet;
+    use EduardoGP321\FilamentMia\Support\StandaloneSheet;
 
     $sheet = StandaloneSheet::fromConfig();
 

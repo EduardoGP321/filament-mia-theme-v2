@@ -1,9 +1,9 @@
 {
-    "name": "johnrivera7/filament-mia-theme-v2",
+    "name": "eduardogp321/filament-mia-theme-v2",
     "version": "1.0.0",
     "description": "A warm, editorial theme and design system for Filament PHP with live customizer.",
     "keywords": [
-        "johnrivera7",
+        "eduardogp321",
         "laravel",
         "filamentphp",
         "filament",
@@ -15,16 +15,16 @@
         "dark-mode",
         "tailwindcss"
     ],
-    "homepage": "https://github.com/Johnrivera7/filament-mia-theme-v2",
+    "homepage": "https://github.com/EduardoGP321/filament-mia-theme-v2",
     "support": {
-        "issues": "https://github.com/Johnrivera7/filament-mia-theme-v2/issues",
-        "source": "https://github.com/Johnrivera7/filament-mia-theme-v2"
+        "issues": "https://github.com/EduardoGP321/filament-mia-theme-v2/issues",
+        "source": "https://github.com/EduardoGP321/filament-mia-theme-v2"
     },
     "license": "MIT",
     "authors": [
         {
-            "name": "John Rivera",
-            "email": "johnriveragonzalez7@gmail.com",
+            "name": "Eduardo Palacios",
+            "email": "eduardo@palacios.dev",
             "role": "Developer"
         }
     ],
@@ -43,12 +43,12 @@
     },
     "autoload": {
         "psr-4": {
-            "JohnRivera7\\FilamentMia\\": "src/"
+            "EduardoGP321\\FilamentMia\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "JohnRivera7\\FilamentMia\\Tests\\": "tests/",
+            "EduardoGP321\\FilamentMia\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
             "Workbench\\Database\\Factories\\": "workbench/database/factories/",
             "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
@@ -74,7 +74,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "JohnRivera7\\FilamentMia\\FilamentMiaServiceProvider"
+                "EduardoGP321\\FilamentMia\\FilamentMiaServiceProvider"
             ]
         }
     },

@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Settings\Contracts;
+namespace EduardoGP321\FilamentMia\Settings\Contracts;
 
 /**
  * Where the customiser's saved settings live.

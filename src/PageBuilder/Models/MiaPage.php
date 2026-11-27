@@ -1,10 +1,10 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder\Models;
+namespace EduardoGP321\FilamentMia\PageBuilder\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
-use JohnRivera7\FilamentMia\PageBuilder\PageContent;
+use EduardoGP321\FilamentMia\PageBuilder\PageContent;
 
 /**
  * One page built with the block builder.

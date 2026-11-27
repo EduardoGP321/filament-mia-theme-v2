@@ -1,8 +1,8 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
-use JohnRivera7\FilamentMia\Settings\ThemeSettings;
+use EduardoGP321\FilamentMia\Settings\ThemeSettings;
 
 /**
  * The complete stylesheet for a page the theme has to draw with no panel

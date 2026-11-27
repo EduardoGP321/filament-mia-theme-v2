@@ -1,14 +1,14 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Http\Controllers;
+namespace EduardoGP321\FilamentMia\Http\Controllers;
 
 use Filament\Facades\Filament;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use JohnRivera7\FilamentMia\PageBuilder\PageBuilderPanel;
-use JohnRivera7\FilamentMia\PageBuilder\PageContent;
-use JohnRivera7\FilamentMia\PageBuilder\PagePayload;
-use JohnRivera7\FilamentMia\Pages\PageBuilder;
+use EduardoGP321\FilamentMia\PageBuilder\PageBuilderPanel;
+use EduardoGP321\FilamentMia\PageBuilder\PageContent;
+use EduardoGP321\FilamentMia\PageBuilder\PagePayload;
+use EduardoGP321\FilamentMia\Pages\PageBuilder;
 
 /**
  * Serves a page built with the page builder.

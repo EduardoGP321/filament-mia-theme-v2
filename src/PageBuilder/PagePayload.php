@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder;
+namespace EduardoGP321\FilamentMia\PageBuilder;
 
 /**
  * One version of a page — its blocks, resolved and ready to render.

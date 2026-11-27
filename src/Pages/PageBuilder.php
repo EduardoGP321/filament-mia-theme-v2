@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Pages;
+namespace EduardoGP321\FilamentMia\Pages;
 
 use BackedEnum;
 use Filament\Actions\Action;
@@ -10,10 +10,10 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use JohnRivera7\FilamentMia\MiaTheme;
-use JohnRivera7\FilamentMia\PageBuilder\BlockCatalog;
-use JohnRivera7\FilamentMia\PageBuilder\DefaultContent;
-use JohnRivera7\FilamentMia\PageBuilder\Models\MiaPage;
+use EduardoGP321\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\PageBuilder\BlockCatalog;
+use EduardoGP321\FilamentMia\PageBuilder\DefaultContent;
+use EduardoGP321\FilamentMia\PageBuilder\Models\MiaPage;
 use UnitEnum;
 
 /**

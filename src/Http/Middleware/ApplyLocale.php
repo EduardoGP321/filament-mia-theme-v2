@@ -1,13 +1,13 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Http\Middleware;
+namespace EduardoGP321\FilamentMia\Http\Middleware;
 
 use Closure;
 use Filament\Facades\Filament;
 use Illuminate\Http\Request;
-use JohnRivera7\FilamentMia\MiaTheme;
-use JohnRivera7\FilamentMia\PageBuilder\PageBuilderPanel;
-use JohnRivera7\FilamentMia\Support\LocaleStore;
+use EduardoGP321\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\PageBuilder\PageBuilderPanel;
+use EduardoGP321\FilamentMia\Support\LocaleStore;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

@@ -15,5 +15,5 @@
     'title' => __('filament-mia::http.errors.404.title'),
     'heading' => __('filament-mia::http.errors.404.heading'),
     'body' => __('filament-mia::http.errors.404.body'),
-    'actions' => [\JohnRivera7\FilamentMia\Support\PanelExit::backAction()],
+    'actions' => [\EduardoGP321\FilamentMia\Support\PanelExit::backAction()],
 ])

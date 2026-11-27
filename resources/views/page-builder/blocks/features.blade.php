@@ -1,5 +1,5 @@
 @php
-    use JohnRivera7\FilamentMia\PageBuilder\BlockCatalog;
+    use EduardoGP321\FilamentMia\PageBuilder\BlockCatalog;
 
     /** @var array<string, mixed> $data */
 

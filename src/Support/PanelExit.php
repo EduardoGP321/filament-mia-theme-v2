@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
 use Filament\Facades\Filament;
 use Filament\Panel;

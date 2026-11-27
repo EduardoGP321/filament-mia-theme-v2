@@ -10,5 +10,5 @@
     'title' => __('filament-mia::http.errors.419.title'),
     'heading' => __('filament-mia::http.errors.419.heading'),
     'body' => __('filament-mia::http.errors.419.body'),
-    'actions' => [\JohnRivera7\FilamentMia\Support\PanelExit::signInAction()],
+    'actions' => [\EduardoGP321\FilamentMia\Support\PanelExit::signInAction()],
 ])

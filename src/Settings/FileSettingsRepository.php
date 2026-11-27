@@ -1,9 +1,9 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Settings;
+namespace EduardoGP321\FilamentMia\Settings;
 
 use Illuminate\Filesystem\Filesystem;
-use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
+use EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository;
 use JsonException;
 
 /**

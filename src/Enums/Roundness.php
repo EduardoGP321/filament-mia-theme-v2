@@ -1,8 +1,8 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Enums;
+namespace EduardoGP321\FilamentMia\Enums;
 
-use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
+use EduardoGP321\FilamentMia\Exceptions\InvalidThemeOption;
 
 /**
  * Corner treatment for surfaces, controls and inputs.

@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Exceptions;
+namespace EduardoGP321\FilamentMia\Exceptions;
 
 use InvalidArgumentException;
 

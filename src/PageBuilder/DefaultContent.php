@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\PageBuilder;
+namespace EduardoGP321\FilamentMia\PageBuilder;
 
 /**
  * The page a fresh install starts from.

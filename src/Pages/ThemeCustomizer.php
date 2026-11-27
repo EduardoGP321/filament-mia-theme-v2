@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Pages;
+namespace EduardoGP321\FilamentMia\Pages;
 
 use BackedEnum;
 use Filament\Actions\Action;
@@ -19,15 +19,15 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use JohnRivera7\FilamentMia\Enums\Density;
-use JohnRivera7\FilamentMia\Enums\Roundness;
-use JohnRivera7\FilamentMia\Exceptions\InvalidThemeOption;
-use JohnRivera7\FilamentMia\MiaTheme;
-use JohnRivera7\FilamentMia\Settings\Contracts\SettingsRepository;
-use JohnRivera7\FilamentMia\Settings\Presets;
-use JohnRivera7\FilamentMia\Settings\ThemeSettings;
-use JohnRivera7\FilamentMia\Support\FontLibrary;
-use JohnRivera7\FilamentMia\Support\PreviewSheet;
+use EduardoGP321\FilamentMia\Enums\Density;
+use EduardoGP321\FilamentMia\Enums\Roundness;
+use EduardoGP321\FilamentMia\Exceptions\InvalidThemeOption;
+use EduardoGP321\FilamentMia\MiaTheme;
+use EduardoGP321\FilamentMia\Settings\Contracts\SettingsRepository;
+use EduardoGP321\FilamentMia\Settings\Presets;
+use EduardoGP321\FilamentMia\Settings\ThemeSettings;
+use EduardoGP321\FilamentMia\Support\FontLibrary;
+use EduardoGP321\FilamentMia\Support\PreviewSheet;
 use UnitEnum;
 
 /**

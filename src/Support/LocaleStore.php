@@ -1,6 +1,6 @@
 <?php
 
-namespace JohnRivera7\FilamentMia\Support;
+namespace EduardoGP321\FilamentMia\Support;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
