@@ -99,10 +99,41 @@
         <style>
             {!! $sheet->css() !!}
 
+            :root {
+                --err-custom-color: {{ $errorConfig['color'] ?? 'var(--primary-600)' }};
+                --err-color: var(--err-custom-color);
+                --err-halo-bg: color-mix(in oklab, var(--err-custom-color) 16%, transparent);
+                --err-halo-border: color-mix(in oklab, var(--err-custom-color) 35%, transparent);
+                --err-halo-glow: color-mix(in oklab, var(--err-custom-color) 20%, transparent);
+            }
+
+            /* Modo noche automático: aclara e ilumina el acento para garantizar alto contraste */
+            [data-mia-scheme='dark'],
+            .dark {
+                --err-color: color-mix(in oklab, var(--err-custom-color) 50%, white) !important;
+                --err-halo-bg: color-mix(in oklab, var(--err-custom-color) 26%, transparent) !important;
+                --err-halo-border: color-mix(in oklab, var(--err-custom-color) 50%, white) !important;
+                --err-halo-glow: color-mix(in oklab, var(--err-custom-color) 35%, white) !important;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-mia-scheme='light']) {
+                    --err-color: color-mix(in oklab, var(--err-custom-color) 50%, white) !important;
+                    --err-halo-bg: color-mix(in oklab, var(--err-custom-color) 26%, transparent) !important;
+                    --err-halo-border: color-mix(in oklab, var(--err-custom-color) 50%, white) !important;
+                    --err-halo-glow: color-mix(in oklab, var(--err-custom-color) 35%, white) !important;
+                }
+            }
+
             .mia-standalone-mark--custom {
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
+                background: var(--err-halo-bg) !important;
+                border: 1.5px solid var(--err-halo-border) !important;
+                box-shadow: 0 0 24px var(--err-halo-glow) !important;
+                color: var(--err-color) !important;
+                transition: all 0.2s ease !important;
             }
 
             .mia-standalone-mark--custom::after {
@@ -122,12 +153,7 @@
     <body class="mia-standalone">
         <main class="mia-standalone-card">
             @if (! empty($errorConfig['icon']))
-                <div class="mia-standalone-mark mia-standalone-mark--custom"
-                     style="background: color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 16%, transparent);
-                            border: 1.5px solid color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 35%, transparent);
-                            box-shadow: 0 0 24px color-mix(in oklab, {{ $errorConfig['color'] ?? 'var(--primary-500)' }} 20%, transparent);
-                            color: {{ $errorConfig['color'] ?? 'var(--primary-600)' }};"
-                     aria-hidden="true">
+                <div class="mia-standalone-mark mia-standalone-mark--custom" aria-hidden="true">
                     <x-filament::icon :icon="$errorConfig['icon']" />
                 </div>
             @else
@@ -136,7 +162,7 @@
             @endif
 
             @if (filled($code))
-                <p class="mia-standalone-code">{{ $code }}</p>
+                <p class="mia-standalone-code" style="color: var(--err-color);">{{ $code }}</p>
             @endif
 
             <h1 class="mia-standalone-heading">{{ $heading }}</h1>
@@ -144,7 +170,7 @@
             <p class="mia-standalone-body">{{ $body }}</p>
 
             @if ($actions !== [])
-                <hr class="mia-standalone-rule">
+                <hr class="mia-standalone-rule" style="background-color: color-mix(in oklab, var(--err-color) 35%, transparent);">
 
                 <div class="mia-standalone-actions">
                     @foreach ($actions as $action)

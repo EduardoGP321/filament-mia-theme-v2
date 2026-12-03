@@ -244,8 +244,15 @@ class TokenSheet
             $selector,
         );
 
+        $modalOverlayCss = sprintf(
+            ' %s .fi-modal:not(.fi-modal-slide-over-from-start) .fi-modal-close-overlay { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; } ' .
+                '%s .fi-modal.fi-modal-slide-over-from-start .fi-modal-close-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }',
+            $selector,
+            $selector,
+        );
+
         return sprintf(
-            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s',
+            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s%s',
             $selector,
             $this->declarations($this->lightTokens()),
             $selector,
@@ -261,6 +268,7 @@ class TokenSheet
             $tableStripedCss,
             $cardBorderCss,
             $tableContainerResetCss,
+            $modalOverlayCss,
         );
     }
 

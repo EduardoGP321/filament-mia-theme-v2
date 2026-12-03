@@ -9,43 +9,43 @@
         styleId: 'mia-preview',
         currentMode: localStorage.getItem('theme') || 'system',
         open: window.matchMedia('(min-width: 1280px)').matches,
-
+    
         apply(css, fonts) {
             let style = document.getElementById(this.styleId)
-
+    
             if (!style) {
                 style = document.createElement('style')
                 style.id = this.styleId
                 document.head.appendChild(style)
             }
-
+    
             style.textContent = css
-
+    
             fonts.forEach((href) => this.loadFont(href))
         },
-
+    
         loadFont(href) {
             if (document.querySelector(`link[href='${href}']`)) {
                 return
             }
-
+    
             const link = document.createElement('link')
             link.rel = 'stylesheet'
             link.href = href
             document.head.appendChild(link)
         },
-
+    
         setMode(mode) {
             this.currentMode = mode
             localStorage.setItem('theme', mode)
-
+    
             if (window.Alpine?.store('theme')) {
                 window.Alpine.store('theme', mode)
             }
-
+    
             const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
             document.documentElement.classList.toggle('dark', isDark)
-
+    
             window.dispatchEvent(
                 new CustomEvent('theme-changed', { detail: mode }),
             )
@@ -114,6 +114,10 @@
                 box-shadow: var(--mia-shadow-md, 0 4px 12px rgb(0 0 0 / .06));
                 overflow: hidden;
                 isolation: isolate;
+            }
+
+            .dark .fi-mia-cz-card {
+                background-color: var(--gray-900, #111827);
             }
 
             .fi-mia-cz-head {
@@ -404,6 +408,34 @@
                 box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--mia-shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.3));
             }
 
+            .fi-mia-preview-error-mark {
+                width: 5.25rem;
+                height: 5.25rem;
+                border-radius: 9999px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 1.15rem auto;
+                transition: all 200ms ease;
+
+                --err-color: var(--err-custom-color, var(--primary-600));
+                --err-bg: color-mix(in oklab, var(--err-custom-color, var(--primary-500)) 16%, transparent);
+                --err-border: color-mix(in oklab, var(--err-custom-color, var(--primary-500)) 35%, transparent);
+                --err-glow: color-mix(in oklab, var(--err-custom-color, var(--primary-500)) 22%, transparent);
+
+                background: var(--err-bg);
+                border: 1.5px solid var(--err-border);
+                box-shadow: 0 0 20px var(--err-glow);
+                color: var(--err-color);
+            }
+
+            .dark .fi-mia-preview-error-mark {
+                --err-color: color-mix(in oklab, var(--err-custom-color, var(--primary-400)) 50%, white);
+                --err-bg: color-mix(in oklab, var(--err-custom-color, var(--primary-400)) 26%, transparent);
+                --err-border: color-mix(in oklab, var(--err-custom-color, var(--primary-400)) 50%, white);
+                --err-glow: color-mix(in oklab, var(--err-custom-color, var(--primary-400)) 35%, white);
+            }
+
             .fi-mia-preview-error-mark svg,
             .fi-mia-preview-error-mark .fi-icon {
                 width: 2.25rem !important;
@@ -630,23 +662,28 @@
                                     ];
                                 @endphp
                                 {{-- Muestra de Pantalla de Error --}}
-                                <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--mia-hairline);">
-                                    <div class="fi-mia-cz-label" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <div
+                                    style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--mia-hairline);">
+                                    <div class="fi-mia-cz-label"
+                                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                                             <x-filament::icon icon="heroicon-m-exclamation-triangle" />
                                             <span>Muestra de Pantalla de Error</span>
                                         </div>
-                                        <span class="fi-badge fi-color-primary" style="font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: color-mix(in oklab, var(--primary-500) 15%, transparent); color: var(--primary-700);" x-text="'Error ' + ($wire.data.error_selected_code || '404')"></span>
+                                        <span class="fi-badge fi-color-primary"
+                                            style="font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: color-mix(in oklab, var(--primary-500) 15%, transparent); color: var(--primary-700);"
+                                            x-text="'Error ' + ($wire.data.error_selected_code || '404')"></span>
                                     </div>
 
                                     <div class="fi-mia-error-preview-canvas"
-                                         x-data="{ get err() { return $wire.data.error_pages?.[String($wire.data.error_selected_code || '404')] || {}; } }">
+                                         x-data="{ get err() { return $wire.data.error_pages?.[String($wire.data.error_selected_code || '404')] || {}; } }"
+                                         :style="err.color ? ('--err-custom-color: ' + err.color + ';') : ''">
                                         <div class="fi-mia-error-preview-card">
-                                            {{-- Halo / Marca circular con icono dinámico --}}
-                                            <div class="fi-mia-preview-error-mark"
-                                                 :style="'width: 5.25rem; height: 5.25rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 16%, transparent); color: ' + (err.color || \'var(--primary-600)\') + '; border: 1.5px solid color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 35%, transparent); box-shadow: 0 0 20px color-mix(in oklab, ' + (err.color || \'var(--primary-500)\') + ' 22%, transparent); margin: 0 auto 1.15rem auto; transition: all 0.2s ease;'">
+                                            {{-- Halo / Marca circular con icono dinámico y contraste automático en modo noche --}}
+                                            <div class="fi-mia-preview-error-mark">
                                                 @foreach ($previewIcons as $pIcon)
-                                                    <div x-show="(err.icon || 'heroicon-o-magnifying-glass') === '{{ $pIcon }}'" style="display: flex; align-items: center; justify-content: center;">
+                                                    <div x-show="(err.icon || 'heroicon-o-magnifying-glass') === '{{ $pIcon }}'"
+                                                        style="display: flex; align-items: center; justify-content: center;">
                                                         <x-filament::icon :icon="$pIcon" />
                                                     </div>
                                                 @endforeach
@@ -654,8 +691,8 @@
 
                                             {{-- Código HTTP --}}
                                             <template x-if="err.show_code !== false">
-                                                <p style="margin: 0 0 0.45rem 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--gray-500);"
-                                                   x-text="$wire.data.error_selected_code || '404'"></p>
+                                                <p style="margin: 0 0 0.45rem 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--err-color, var(--gray-500));"
+                                                    x-text="$wire.data.error_selected_code || '404'"></p>
                                             </template>
 
                                             {{-- Título / Heading con fuente del tema --}}
@@ -665,20 +702,24 @@
 
                                             {{-- Descripción / Body --}}
                                             <p style="margin: 0.65rem auto 0; max-width: 17rem; font-size: 0.8125rem; line-height: 1.5; color: var(--gray-600);"
-                                               class="dark:text-gray-300"
-                                               x-text="err.body || 'La página que buscas no existe o ha sido movida a otra ubicación.'"></p>
+                                                class="dark:text-gray-300"
+                                                x-text="err.body || 'La página que buscas no existe o ha sido movida a otra ubicación.'">
+                                            </p>
 
                                             {{-- Línea de separación (Hairline rule) --}}
-                                            <hr style="width: 2.75rem; height: 1px; margin: 1.25rem auto; border: 0; background-color: color-mix(in oklab, var(--primary-500) 35%, transparent);">
+                                            <hr
+                                                style="width: 2.75rem; height: 1px; margin: 1.25rem auto; border: 0; background-color: color-mix(in oklab, var(--err-color, var(--primary-500)) 35%, transparent);">
 
                                             {{-- Botón de acción con estilo idéntico a la página de error --}}
                                             <div style="display: flex; justify-content: center;">
-                                                <span style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.25rem; font-size: 0.8125rem; font-weight: 500; border-radius: var(--mia-radius-lg, 0.625rem); color: #ffffff; background-color: var(--primary-600); box-shadow: var(--mia-shadow-sm); cursor: default;"
-                                                      x-text="err.button_text || 'Regresar al inicio'"></span>
+                                                <span
+                                                    style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.25rem; font-size: 0.8125rem; font-weight: 500; border-radius: var(--mia-radius-lg, 0.625rem); color: #ffffff; background-color: var(--primary-600); box-shadow: var(--mia-shadow-sm); cursor: default;"
+                                                    x-text="err.button_text || 'Regresar al inicio'"></span>
                                             </div>
                                         </div>
                                     </div>
-                                    <p class="fi-mia-cz-note" style="margin-top: 0.4rem;">Vista previa de alta fidelidad para <code>resource_path('views/errors')</code>.</p>
+                                    <p class="fi-mia-cz-note" style="margin-top: 0.4rem;">Vista previa de alta
+                                        fidelidad para <code>resource_path('views/errors')</code>.</p>
                                 </div>
                             @endif
                         </div>
