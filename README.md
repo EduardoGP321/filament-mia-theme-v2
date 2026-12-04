@@ -6,7 +6,7 @@
 
 A bespoke, editorial theme that gives Filament panels a calm, tactile and publication-grade identity — over warm cream surfaces, refined typography pairings, organic shadows and an in-panel live customizer, shipped pre-compiled with zero build steps.
 
-[![Status](https://img.shields.io/badge/status-v1.0.0%20%C2%B7%20active-D9A14E?style=flat-square&labelColor=3C3227)](#overview)
+[![Status](https://img.shields.io/badge/status-v1.0.3%20%C2%B7%20active-D9A14E?style=flat-square&labelColor=3C3227)](#overview)
 [![License](https://img.shields.io/badge/license-MIT-D9A14E?style=flat-square&labelColor=3C3227)](LICENSE.md)
 [![PHP](https://img.shields.io/badge/PHP-8.2%20%E2%80%93%208.4-777BB4?style=flat-square&labelColor=3C3227)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/Laravel-11%20%C2%B7%2012%20%C2%B7%2013-FF2D20?style=flat-square&labelColor=3C3227)](https://laravel.com)
@@ -24,7 +24,10 @@ A bespoke, editorial theme that gives Filament panels a calm, tactile and public
 
 - **Warm Editorial Aesthetic:** Cream-tinted canvases, balanced type scale with serif headings (`Cormorant Garamond`) and humanist sans (`Jost`).
 - **Harmonious Dark Mode:** Deep espresso and umber tones rather than cold generic slate greys, preserving brand temperature across both color schemes.
-- **In-Panel Live Customizer:** An interactive appearance page allowing administrators to tweak palettes, fonts, border treatments and shadows on the fly.
+- **In-Panel Live Customizer:** An interactive appearance page allowing administrators to tweak palettes, fonts, border treatments, infolist layouts, notification presets and shadows on the fly.
+- **Structured Infolist Layouts:** Replaces plain Filament infolist text with either **Subtle Tiles** (`tiles`, default) or **Editorial Hairlines** (`editorial`).
+- **5 Notification & Alert Presets:** Built-in visual presets (`accent-rail`, `tinted-glass`, `solid-bold`, `minimal-pill`, `editorial-outline`) for both toast notifications and callout alerts, with live testing.
+- **Focused Modal Backdrop Blur:** Centered modals and right-side slide-overs automatically blur the background behind them, while left-side slide-overs stay crisp.
 - **Built-in Error & Maintenance Pages:** Handled out-of-the-box (403, 404, 419, 500) matching your panel's exact typography and palette.
 - **Modular Public Page Builder:** Optional database-backed block builder to publish branded public landing pages right from your panel.
 - **Multi-language Support:** Shipped with English and Spanish translations and a seamless runtime locale switcher.
@@ -126,10 +129,12 @@ MiaTheme::make()
     ->elevation(1.0) // 0.0 (flat) upwards
     ->motion(true) // Micro-interactions and smooth transitions
     ->sidebarWidth('18rem')
-    ->sidebarStyle('transparent') // transparent | solid
-    ->topbarStyle('glass') // glass | solid
+    ->sidebarStyle('transparent') // transparent | solid | floating
+    ->topbarStyle('glass') // glass | solid | transparent
     ->tableStriped(false)
     ->cardBorderStyle('hairline') // hairline | frameless
+    ->infolistStyle('tiles') // tiles | editorial | property-rows | left-accent | elevated-cards
+    ->notificationStyle('accent-rail') // accent-rail | tinted-glass | solid-bold | minimal-pill | editorial-outline
 
     // Features
     ->customizer(true) // Enable live appearance editor
@@ -158,6 +163,30 @@ MiaTheme::make()
 ```
 
 When changes are saved, they are persisted locally and applied dynamically across the panel without modifying code files.
+
+The **Live Preview** card stays sticky alongside the form and includes a **fixed footer with Save & Reset actions** (with a native confirmation modal on reset), keeping both controls accessible at all times while you scroll through sections.
+
+### Infolist Layouts
+
+Mía enhances Filament's default plain-text infolists with refined label-to-value typography, italic placeholders, and **5 selectable layouts**:
+
+- **`tiles` (Subtle Tiles — Default):** Wraps each entry in a sunken surface cell with a hairline border and density-aware padding.
+- **`editorial` (Editorial Hairlines):** Clean transparent rows separated by ultra-fine bottom hairlines that highlight on hover.
+- **`property-rows` (Property Rows — Linear / iOS):** Horizontal 2-column rows (label on the left, value on the right) with subtle row hover tinting.
+- **`left-accent` (Interactive Left Accent):** Clean background with a minimal vertical guide on the leading edge that lights up with your primary accent on hover.
+- **`elevated-cards` (Elevated Clean Cards):** Luminous raised surface cards with soft diffused shadows.
+
+### Notifications & Alerts Presets
+
+Choose from **5 curated presets** that style both floating toast notifications and inline callouts/alerts across light and dark mode:
+
+- **`accent-rail` (Default):** Raised frosted surface with a 3.5px vertical status rail on the leading edge.
+- **`tinted-glass`:** Translucent blurred background lightly tinted with the status color.
+- **`solid-bold`:** High-contrast solid status background with crisp white text and icons.
+- **`minimal-pill`:** Clean rounded card with the icon nested inside a soft tinted circular badge.
+- **`editorial-outline`:** Paper-clean surface framed by a 1.5px tinted status border.
+
+You can preview all 5 presets in real time and trigger a **live test toast** directly from the **Notifications & Alerts** section in the customizer. Database notifications inside the bell drawer (`.fi-inline`) preserve their clean list layout along with their status colors.
 
 ---
 

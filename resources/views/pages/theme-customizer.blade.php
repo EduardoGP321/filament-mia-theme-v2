@@ -183,6 +183,16 @@
                 padding: 1.125rem;
             }
 
+            .fi-mia-cz-foot {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .75rem;
+                padding: .875rem 1.125rem;
+                border-top: 1px solid var(--mia-hairline, rgb(0 0 0 / .08));
+                background-color: var(--mia-surface-sunken, color-mix(in oklab, var(--gray-500) 4%, transparent));
+            }
+
             /* Selector de modo */
             .fi-mia-cz-modes {
                 display: flex;
@@ -643,6 +653,69 @@
                                 <p class="fi-mia-cz-note">Refleja el cebrado y los separadores.</p>
                             </div>
 
+                            {{-- Muestra de Infolist --}}
+                            <div>
+                                <div class="fi-mia-cz-label">
+                                    <x-filament::icon icon="heroicon-m-identification" />
+                                    Muestra de Infolist
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem;">
+                                    <div class="fi-mia-infolist-entry" style="display: grid; row-gap: 0.25rem;">
+                                        <div class="fi-mia-infolist-label">Responsable</div>
+                                        <div class="fi-mia-infolist-value">Eduardo Palacios</div>
+                                    </div>
+                                    <div class="fi-mia-infolist-entry" style="display: grid; row-gap: 0.25rem;">
+                                        <div class="fi-mia-infolist-label">Departamento</div>
+                                        <div class="fi-mia-infolist-value">Tecnología &amp; Diseño</div>
+                                    </div>
+                                    <div class="fi-mia-infolist-entry" style="grid-column: span 2 / span 2; display: grid; row-gap: 0.25rem;">
+                                        <div class="fi-mia-infolist-label">Observaciones</div>
+                                        <div class="fi-mia-infolist-placeholder">Sin comentarios registrados</div>
+                                    </div>
+                                </div>
+                                <p class="fi-mia-cz-note">Previsualización en vivo de los 5 estilos de Infolist.</p>
+                            </div>
+
+                            {{-- Muestra de Notificaciones y Alertas --}}
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem;">
+                                    <div class="fi-mia-cz-label" style="margin-bottom: 0;">
+                                        <x-filament::icon icon="heroicon-m-bell-alert" />
+                                        Notificaciones y Alertas
+                                    </div>
+                                    <button type="button" wire:click="sendTestNotification"
+                                        style="font-size: .6875rem; font-weight: 600; color: var(--primary-600); background: color-mix(in oklab, var(--primary-500) 10%, transparent); padding: .25rem .625rem; border-radius: 9999px; cursor: pointer;">
+                                        Probar toast
+                                    </button>
+                                </div>
+
+                                <div style="display: flex; flex-direction: column; gap: .625rem;">
+                                    <div class="fi-mia-sample-notif" data-status="success"
+                                        style="display: flex; align-items: flex-start; gap: .75rem; padding: .75rem .875rem; position: relative; overflow: hidden;">
+                                        <span class="fi-mia-sample-icon" style="color: var(--success-600); flex-shrink: 0;">
+                                            <x-filament::icon icon="heroicon-o-check-circle" class="w-5 h-5" />
+                                        </span>
+                                        <div style="min-width: 0; flex: 1;">
+                                            <div style="font-size: .8125rem; font-weight: 600; line-height: 1.25;">Cambios guardados</div>
+                                            <div class="fi-mia-sample-notif-body" style="font-size: .75rem; opacity: .82; margin-top: .15rem;">Tu panel se actualizó correctamente.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="fi-mia-sample-callout" data-status="warning"
+                                        style="display: flex; align-items: flex-start; gap: .75rem; padding: .75rem .875rem; position: relative; overflow: hidden;">
+                                        <span class="fi-mia-sample-icon" style="color: var(--warning-600); flex-shrink: 0;">
+                                            <x-filament::icon icon="heroicon-o-exclamation-triangle" class="w-5 h-5" />
+                                        </span>
+                                        <div style="min-width: 0; flex: 1;">
+                                            <div style="font-size: .8125rem; font-weight: 600; line-height: 1.25;">Alerta de revisión</div>
+                                            <div class="fi-mia-sample-notif-body" style="font-size: .75rem; opacity: .82; margin-top: .15rem;">Verifica los datos antes de publicar.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="fi-mia-cz-note">Previsualización en vivo de los 5 presets.</p>
+                            </div>
+
                             @if (\EduardoGP321\FilamentMia\Pages\ThemeCustomizer::hasPublishedErrors())
                                 @php
                                     $previewIcons = [
@@ -723,6 +796,11 @@
                                 </div>
                             @endif
                         </div>
+                    </div>
+
+                    <div class="fi-mia-cz-foot">
+                        {{ $this->resetAction }}
+                        {{ $this->saveAction }}
                     </div>
                 </div>
             </aside>

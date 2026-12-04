@@ -35,6 +35,8 @@ class TokenSheet
         protected string $topbarStyle = 'glass',
         protected bool $tableStriped = false,
         protected string $cardBorderStyle = 'hairline',
+        protected string $infolistStyle = 'tiles',
+        protected string $notificationStyle = 'accent-rail',
     ) {}
 
     public function render(): string
@@ -251,8 +253,12 @@ class TokenSheet
             $selector,
         );
 
+        $infolistCss = $this->infolistCss($selector);
+
+        $notificationsCss = $this->notificationCss($selector);
+
         return sprintf(
-            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s%s',
+            '%s{%s}.dark %s{%s}%s .fi-section:not(.fi-section-not-contained),%s .fi-ta-ctn,%s .fi-modal-window,%s .fi-dropdown-panel{box-shadow:var(--mia-shadow-md);border:1px solid var(--mia-hairline);}%s%s%s%s%s%s%s%s%s%s',
             $selector,
             $this->declarations($this->lightTokens()),
             $selector,
@@ -269,7 +275,159 @@ class TokenSheet
             $cardBorderCss,
             $tableContainerResetCss,
             $modalOverlayCss,
+            $infolistCss,
+            $notificationsCss,
         );
+    }
+
+    protected function notificationCss(string $selector): string
+    {
+        $targets = "{$selector} .fi-no-notification:not(.fi-inline), {$selector} .fi-callout, {$selector} .fi-mia-sample-notif, {$selector} .fi-mia-sample-callout";
+
+        $statusVars = " {$selector} .fi-no-notification, {$selector} .fi-callout, {$selector} .fi-mia-sample-notif, {$selector} .fi-mia-sample-callout { --mia-notif-accent: var(--primary-500); --mia-notif-solid: var(--primary-600); } ";
+        foreach (['success', 'danger', 'warning', 'info'] as $status) {
+            $statusVars .= sprintf(
+                '%s .fi-no-notification.fi-color-%s, %s .fi-no-notification:has(.fi-color-%s), %s .fi-callout.fi-color-%s, %s .fi-mia-sample-notif[data-status="%s"], %s .fi-mia-sample-callout[data-status="%s"] { --mia-notif-accent: var(--%s-500); --mia-notif-solid: var(--%s-600); } ',
+                $selector, $status,
+                $selector, $status,
+                $selector, $status,
+                $selector, $status,
+                $selector, $status,
+                $status, $status,
+            );
+        }
+
+        // Database notifications drawer (.fi-inline): keep list rows flat while preserving status colors
+        $inlineDbCss = sprintf(
+            ' %s .fi-no-notification.fi-inline { border-radius: 0 !important; box-shadow: none !important; border: none !important; } ' .
+                '%s .fi-no-notification.fi-inline.fi-color { background-color: color-mix(in oklab, var(--mia-surface) 88%%, var(--mia-notif-accent)) !important; } ' .
+                '.dark %s .fi-no-notification.fi-inline.fi-color { background-color: color-mix(in oklab, var(--gray-900) 86%%, var(--mia-notif-accent)) !important; } ' .
+                '%s .fi-no-notification.fi-inline .fi-no-notification-icon.fi-color { color: var(--mia-notif-solid) !important; } ' .
+                '.dark %s .fi-no-notification.fi-inline .fi-no-notification-icon.fi-color { color: var(--mia-notif-accent) !important; } ',
+            $selector,
+            $selector,
+            $selector,
+            $selector,
+            $selector,
+        );
+
+        $presetCss = match ($this->notificationStyle) {
+            'tinted-glass' => sprintf(
+                '%s { background-color: color-mix(in oklab, var(--mia-notif-accent) 12%%, var(--mia-surface-raised) 76%%) !important; backdrop-filter: blur(20px) saturate(160%%) !important; -webkit-backdrop-filter: blur(20px) saturate(160%%) !important; border: 1px solid color-mix(in oklab, var(--mia-notif-accent) 32%%, transparent) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; box-shadow: 0 8px 28px -4px color-mix(in oklab, var(--mia-notif-accent) 16%%, transparent) !important; } ' .
+                    '.dark %s .fi-no-notification:not(.fi-inline), .dark %s .fi-callout, .dark %s .fi-mia-sample-notif, .dark %s .fi-mia-sample-callout { background-color: color-mix(in oklab, var(--mia-notif-accent) 18%%, var(--gray-900) 74%%) !important; border-color: color-mix(in oklab, var(--mia-notif-accent) 40%%, transparent) !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline)::before, %s .fi-mia-sample-notif::before { display: none !important; }',
+                $targets,
+                $selector, $selector, $selector, $selector,
+                $selector, $selector,
+            ),
+            'solid-bold' => sprintf(
+                '%s { background-color: var(--mia-notif-solid) !important; border: 1px solid color-mix(in oklab, white 18%%, transparent) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; box-shadow: 0 10px 26px -4px color-mix(in oklab, var(--mia-notif-solid) 38%%, transparent) !important; color: #ffffff !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline) *, %s .fi-callout *, %s .fi-mia-sample-notif *, %s .fi-mia-sample-callout * { color: #ffffff !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline) .fi-no-notification-body, %s .fi-no-notification:not(.fi-inline) .fi-no-notification-date, %s .fi-callout-description, %s .fi-mia-sample-notif-body { color: rgba(255, 255, 255, 0.88) !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline)::before, %s .fi-mia-sample-notif::before { display: none !important; }',
+                $targets,
+                $selector, $selector, $selector, $selector,
+                $selector, $selector, $selector, $selector,
+                $selector, $selector,
+            ),
+            'minimal-pill' => sprintf(
+                '%s { background-color: var(--mia-surface) !important; border: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-2xl, 1.25rem) !important; box-shadow: var(--mia-shadow-md) !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline) .fi-no-notification-icon, %s .fi-callout-icon, %s .fi-mia-sample-icon { background-color: color-mix(in oklab, var(--mia-notif-accent) 15%%, transparent) !important; color: var(--mia-notif-solid) !important; border-radius: 9999px !important; padding: 0.45rem !important; width: 2.25rem !important; height: 2.25rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0; } ' .
+                    '.dark %s .fi-no-notification:not(.fi-inline) .fi-no-notification-icon, .dark %s .fi-callout-icon, .dark %s .fi-mia-sample-icon { color: color-mix(in oklab, var(--mia-notif-accent) 75%%, white) !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline)::before, %s .fi-mia-sample-notif::before { display: none !important; }',
+                $targets,
+                $selector, $selector, $selector,
+                $selector, $selector, $selector,
+                $selector, $selector,
+            ),
+            'editorial-outline' => sprintf(
+                '%s { background-color: var(--mia-surface) !important; border: 1.5px solid color-mix(in oklab, var(--mia-notif-accent) 48%%, transparent) !important; border-radius: var(--mia-radius-lg, 0.75rem) !important; box-shadow: var(--mia-shadow-sm) !important; } ' .
+                    '%s .fi-no-notification:not(.fi-inline)::before, %s .fi-mia-sample-notif::before { display: none !important; }',
+                $targets,
+                $selector, $selector,
+            ),
+            default => sprintf( // accent-rail
+                '%s { background-color: color-mix(in oklab, var(--mia-surface-raised) 94%%, transparent) !important; backdrop-filter: blur(16px) saturate(150%%) !important; border: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; box-shadow: var(--mia-shadow-lg) !important; position: relative; overflow: hidden; } ' .
+                    '%s .fi-no-notification:not(.fi-inline)::before, %s .fi-mia-sample-notif::before, %s .fi-callout::before, %s .fi-mia-sample-callout::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 0; width: 3.5px; background-color: var(--mia-notif-accent) !important; display: block !important; }',
+                $targets,
+                $selector, $selector, $selector, $selector,
+            ),
+        };
+
+        return $statusVars . $inlineDbCss . $presetCss;
+    }
+
+    protected function infolistCss(string $selector): string
+    {
+        $entryTarget = "{$selector} .fi-in-entry:not(:has(.fi-in-repeatable)), {$selector} .fi-mia-infolist-entry";
+        $isCompactLabel = in_array($this->infolistStyle, ['property-rows', 'left-accent', 'elevated-cards'], true);
+
+        $labelCss = $isCompactLabel
+            ? sprintf(
+                ' %s .fi-in-entry-label, %s .fi-in-text-item-label, %s .fi-sc-entry-label, %s .fi-mia-infolist-label { font-size: 0.8125rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: -0.005em !important; color: var(--mia-ink-muted) !important; line-height: 1.35 !important; }',
+                $selector, $selector, $selector, $selector,
+            )
+            : sprintf(
+                ' %s .fi-in-entry-label, %s .fi-in-text-item-label, %s .fi-sc-entry-label, %s .fi-mia-infolist-label { font-size: 0.6875rem !important; font-weight: 650 !important; text-transform: uppercase !important; letter-spacing: 0.065em !important; color: var(--mia-ink-muted) !important; line-height: 1.3 !important; }',
+                $selector, $selector, $selector, $selector,
+            );
+
+        $sharedCss = sprintf(
+            '%s %s .fi-in-entry { row-gap: 0.25rem !important; } ' .
+                '%s .fi-in-entry-content, %s .fi-in-text-item-content, %s .fi-mia-infolist-value { font-size: 0.9375rem !important; font-weight: 500 !important; color: var(--mia-ink) !important; line-height: 1.5 !important; } ' .
+                '%s .fi-in-placeholder, %s .fi-mia-infolist-placeholder { font-size: 0.875rem !important; font-style: italic !important; color: var(--mia-ink-muted) !important; opacity: 0.72 !important; } ' .
+                '%s .fi-in-entry-content .fi-icon:not(.fi-badge .fi-icon):not([class*="fi-color-"]) { color: var(--primary-600); } ' .
+                '.dark %s .fi-in-entry-content .fi-icon:not(.fi-badge .fi-icon):not([class*="fi-color-"]) { color: var(--primary-400); } ' .
+                '%s .fi-in-repeatable-item { background-color: var(--mia-surface) !important; border: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; padding: calc(1rem * var(--mia-density, 1)) !important; box-shadow: var(--mia-shadow-sm) !important; } ' .
+                '%s .fi-in-key-value { border: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; overflow: hidden !important; background-color: var(--mia-surface) !important; } ' .
+                '%s .fi-in-key-value th { background-color: var(--mia-surface-sunken) !important; font-size: 0.6875rem !important; text-transform: uppercase !important; letter-spacing: 0.065em !important; color: var(--mia-ink-muted) !important; }',
+            $labelCss,
+            $selector,
+            $selector, $selector, $selector,
+            $selector, $selector,
+            $selector,
+            $selector,
+            $selector,
+            $selector,
+            $selector,
+        );
+
+        $variantCss = match ($this->infolistStyle) {
+            'editorial' => sprintf(
+                ' %s { background-color: transparent !important; border: none !important; border-bottom: 1px solid var(--mia-hairline) !important; border-radius: 0 !important; padding: calc(0.55rem * var(--mia-density, 1)) 0.25rem calc(0.75rem * var(--mia-density, 1)) !important; transition: border-color 180ms ease !important; } ' .
+                    '%s .fi-in-entry:not(:has(.fi-in-repeatable)):hover, %s .fi-mia-infolist-entry:hover { border-bottom-color: color-mix(in oklab, var(--primary-500) 45%%, var(--mia-hairline)) !important; }',
+                $entryTarget,
+                $selector, $selector,
+            ),
+            'property-rows' => sprintf(
+                ' %s { background-color: transparent !important; border: none !important; border-bottom: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-md, 0.5rem) !important; padding: calc(0.65rem * var(--mia-density, 1)) 0.75rem !important; transition: background-color 180ms ease !important; } ' .
+                    '%s .fi-in-entry:not(:has(.fi-in-repeatable)):hover, %s .fi-mia-infolist-entry:hover { background-color: color-mix(in oklab, var(--mia-ink) 3.5%%, transparent) !important; } ' .
+                    '@media (min-width: 640px) { %s { display: grid !important; grid-template-columns: minmax(0, 38%%) minmax(0, 62%%) !important; align-items: baseline !important; column-gap: 1rem !important; } }',
+                $entryTarget,
+                $selector, $selector,
+                $entryTarget,
+            ),
+            'left-accent' => sprintf(
+                ' %s { background-color: transparent !important; border: none !important; border-inline-start: 2.5px solid var(--mia-hairline-strong) !important; border-radius: 0 !important; padding: calc(0.35rem * var(--mia-density, 1)) 0.5rem calc(0.35rem * var(--mia-density, 1)) 0.875rem !important; transition: border-color 180ms ease, background-color 180ms ease !important; } ' .
+                    '%s .fi-in-entry:not(:has(.fi-in-repeatable)):hover, %s .fi-mia-infolist-entry:hover { border-inline-start-color: var(--primary-500) !important; background-color: color-mix(in oklab, var(--primary-500) 3.5%%, transparent) !important; }',
+                $entryTarget,
+                $selector, $selector,
+            ),
+            'elevated-cards' => sprintf(
+                ' %s { background-color: var(--mia-surface) !important; border: 1px solid color-mix(in oklab, var(--mia-hairline) 70%%, transparent) !important; border-radius: var(--mia-radius-xl, 0.9375rem) !important; padding: calc(0.8rem * var(--mia-density, 1)) calc(1rem * var(--mia-density, 1)) !important; box-shadow: var(--mia-shadow-sm) !important; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important; } ' .
+                    '%s .fi-in-entry:not(:has(.fi-in-repeatable)):hover, %s .fi-mia-infolist-entry:hover { box-shadow: var(--mia-shadow-md) !important; border-color: var(--mia-hairline-strong) !important; }',
+                $entryTarget,
+                $selector, $selector,
+            ),
+            default => sprintf( // tiles
+                ' %s { background-color: var(--mia-surface-sunken) !important; border: 1px solid var(--mia-hairline) !important; border-radius: var(--mia-radius-lg, 0.75rem) !important; padding: calc(0.75rem * var(--mia-density, 1)) calc(0.95rem * var(--mia-density, 1)) !important; transition: border-color 180ms ease, background-color 180ms ease !important; } ' .
+                    '%s .fi-in-entry:not(:has(.fi-in-repeatable)):hover, %s .fi-mia-infolist-entry:hover { border-color: var(--mia-hairline-strong) !important; }',
+                $entryTarget,
+                $selector, $selector,
+            ),
+        };
+
+        return $sharedCss . $variantCss;
     }
 
     public function selector(): string

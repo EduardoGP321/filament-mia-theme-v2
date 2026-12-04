@@ -43,6 +43,8 @@ class ThemeSettings
         public readonly string $topbarStyle = 'glass',
         public readonly bool $tableStriped = false,
         public readonly string $cardBorderStyle = 'hairline',
+        public readonly string $infolistStyle = 'tiles',
+        public readonly string $notificationStyle = 'accent-rail',
         public readonly ?string $preset = null,
         public readonly array $errorPages = [],
     ) {}
@@ -88,6 +90,12 @@ class ThemeSettings
             cardBorderStyle: in_array($values['card_border_style'] ?? null, ['hairline', 'frameless'], true)
                 ? $values['card_border_style']
                 : ($fallback->cardBorderStyle ?? 'hairline'),
+            infolistStyle: in_array($values['infolist_style'] ?? null, ['tiles', 'editorial', 'property-rows', 'left-accent', 'elevated-cards'], true)
+                ? $values['infolist_style']
+                : ($fallback->infolistStyle ?? 'tiles'),
+            notificationStyle: in_array($values['notification_style'] ?? null, ['accent-rail', 'tinted-glass', 'solid-bold', 'minimal-pill', 'editorial-outline'], true)
+                ? $values['notification_style']
+                : ($fallback->notificationStyle ?? 'accent-rail'),
             preset: array_key_exists('preset', $values)
                 ? ($values['preset'] && in_array($values['preset'], Presets::names(), true) ? $values['preset'] : Presets::match($values))
                 : ($fallback->preset ?? Presets::match($values)),
@@ -130,6 +138,8 @@ class ThemeSettings
             topbarStyle: (string) ($config['topbar_style'] ?? 'glass'),
             tableStriped: (bool) ($config['tables']['striped'] ?? false),
             cardBorderStyle: (string) ($config['cards']['border_style'] ?? 'hairline'),
+            infolistStyle: (string) ($config['infolist_style'] ?? 'tiles'),
+            notificationStyle: (string) ($config['notification_style'] ?? 'accent-rail'),
             preset: null,
             errorPages: static::defaultErrorPages(),
         );
@@ -161,6 +171,8 @@ class ThemeSettings
             'topbar_style' => $this->topbarStyle,
             'table_striped' => $this->tableStriped,
             'card_border_style' => $this->cardBorderStyle,
+            'infolist_style' => $this->infolistStyle,
+            'notification_style' => $this->notificationStyle,
             'error_pages' => $this->errorPages,
         ];
     }

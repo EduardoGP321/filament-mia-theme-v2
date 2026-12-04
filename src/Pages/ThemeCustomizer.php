@@ -128,6 +128,7 @@ class ThemeCustomizer extends Page
             $this->sidebarSection(),
             $this->topbarSection(),
             $this->tableAndCardSection(),
+            $this->notificationsSection(),
         ];
 
         if (static::hasPublishedErrors()) {
@@ -410,7 +411,76 @@ class ThemeCustomizer extends Page
                     ])
                     ->default('hairline')
                     ->required(),
+
+                $this->preview(Radio::make('infolist_style'))
+                    ->label(__('filament-mia::customizer.tables_cards.infolist_label'))
+                    ->helperText(__('filament-mia::customizer.tables_cards.infolist_help'))
+                    ->options([
+                        'tiles' => __('filament-mia::customizer.tables_cards.infolist_tiles'),
+                        'editorial' => __('filament-mia::customizer.tables_cards.infolist_editorial'),
+                        'property-rows' => __('filament-mia::customizer.tables_cards.infolist_property_rows'),
+                        'left-accent' => __('filament-mia::customizer.tables_cards.infolist_left_accent'),
+                        'elevated-cards' => __('filament-mia::customizer.tables_cards.infolist_elevated_cards'),
+                    ])
+                    ->descriptions([
+                        'tiles' => __('filament-mia::customizer.tables_cards.infolist_descriptions.tiles'),
+                        'editorial' => __('filament-mia::customizer.tables_cards.infolist_descriptions.editorial'),
+                        'property-rows' => __('filament-mia::customizer.tables_cards.infolist_descriptions.property-rows'),
+                        'left-accent' => __('filament-mia::customizer.tables_cards.infolist_descriptions.left-accent'),
+                        'elevated-cards' => __('filament-mia::customizer.tables_cards.infolist_descriptions.elevated-cards'),
+                    ])
+                    ->default('tiles')
+                    ->columnSpanFull()
+                    ->required(),
             ]);
+    }
+
+    protected function notificationsSection(): Section
+    {
+        return Section::make(__('filament-mia::customizer.notifications_style.heading'))
+            ->description(__('filament-mia::customizer.notifications_style.description'))
+            ->icon(Heroicon::OutlinedBellAlert)
+            ->collapsible()
+            ->headerActions([
+                Action::make('testNotification')
+                    ->label(__('filament-mia::customizer.notifications_style.test_button'))
+                    ->icon(Heroicon::OutlinedPaperAirplane)
+                    ->size('xs')
+                    ->color('gray')
+                    ->action(fn () => $this->sendTestNotification()),
+            ])
+            ->schema([
+                $this->preview(Radio::make('notification_style'))
+                    ->label(__('filament-mia::customizer.notifications_style.preset_label'))
+                    ->helperText(__('filament-mia::customizer.notifications_style.preset_help'))
+                    ->options([
+                        'accent-rail' => __('filament-mia::customizer.notifications_style.presets.accent-rail'),
+                        'tinted-glass' => __('filament-mia::customizer.notifications_style.presets.tinted-glass'),
+                        'solid-bold' => __('filament-mia::customizer.notifications_style.presets.solid-bold'),
+                        'minimal-pill' => __('filament-mia::customizer.notifications_style.presets.minimal-pill'),
+                        'editorial-outline' => __('filament-mia::customizer.notifications_style.presets.editorial-outline'),
+                    ])
+                    ->descriptions([
+                        'accent-rail' => __('filament-mia::customizer.notifications_style.preset_descriptions.accent-rail'),
+                        'tinted-glass' => __('filament-mia::customizer.notifications_style.preset_descriptions.tinted-glass'),
+                        'solid-bold' => __('filament-mia::customizer.notifications_style.preset_descriptions.solid-bold'),
+                        'minimal-pill' => __('filament-mia::customizer.notifications_style.preset_descriptions.minimal-pill'),
+                        'editorial-outline' => __('filament-mia::customizer.notifications_style.preset_descriptions.editorial-outline'),
+                    ])
+                    ->default('accent-rail')
+                    ->required(),
+            ]);
+    }
+
+    public function sendTestNotification(): void
+    {
+        $this->refreshPreview();
+
+        Notification::make()
+            ->title(__('filament-mia::customizer.notifications_style.test_title'))
+            ->body(__('filament-mia::customizer.notifications_style.test_body'))
+            ->success()
+            ->send();
     }
 
     protected function errorsSection(): Section
@@ -529,22 +599,30 @@ class ThemeCustomizer extends Page
      */
     protected function getHeaderActions(): array
     {
-        return [
-            Action::make('reset')
-                ->label(__('filament-mia::customizer.actions.reset'))
-                ->icon(Heroicon::OutlinedArrowUturnLeft)
-                ->color('gray')
-                ->link()
-                ->requiresConfirmation()
-                ->modalHeading(__('filament-mia::customizer.actions.reset_heading'))
-                ->modalDescription(__('filament-mia::customizer.actions.reset_description'))
-                ->action(fn() => $this->reset_()),
+        return [];
+    }
 
-            Action::make('save')
-                ->label(__('filament-mia::customizer.actions.save'))
-                ->icon(Heroicon::OutlinedCheck)
-                ->action(fn() => $this->save()),
-        ];
+    public function resetAction(): Action
+    {
+        return Action::make('reset')
+            ->label(__('filament-mia::customizer.actions.reset'))
+            ->icon(Heroicon::OutlinedArrowUturnLeft)
+            ->color('gray')
+            ->size('sm')
+            ->outlined()
+            ->requiresConfirmation()
+            ->modalHeading(__('filament-mia::customizer.actions.reset_heading'))
+            ->modalDescription(__('filament-mia::customizer.actions.reset_description'))
+            ->action(fn () => $this->reset_());
+    }
+
+    public function saveAction(): Action
+    {
+        return Action::make('save')
+            ->label(__('filament-mia::customizer.actions.save'))
+            ->icon(Heroicon::OutlinedCheck)
+            ->size('sm')
+            ->action(fn () => $this->save());
     }
 
     public function save(): void

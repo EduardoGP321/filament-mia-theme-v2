@@ -119,6 +119,14 @@ return [
     // Visual appearance of the topbar: 'glass', 'solid', or 'transparent'.
     'topbar_style' => 'glass',
 
+    // Visual appearance of infolists:
+    // 'tiles', 'editorial', 'property-rows', 'left-accent', or 'elevated-cards'.
+    'infolist_style' => 'tiles',
+
+    // Visual preset for notifications and callout alerts:
+    // 'accent-rail', 'tinted-glass', 'solid-bold', 'minimal-pill', or 'editorial-outline'.
+    'notification_style' => 'accent-rail',
+
     /*
     |--------------------------------------------------------------------------
     | Depth

@@ -40,6 +40,8 @@ class PreviewSheet
             topbarStyle: $this->settings->topbarStyle,
             tableStriped: $this->settings->tableStriped,
             cardBorderStyle: $this->settings->cardBorderStyle,
+            infolistStyle: $this->settings->infolistStyle,
+            notificationStyle: $this->settings->notificationStyle,
         );
 
         return sprintf(

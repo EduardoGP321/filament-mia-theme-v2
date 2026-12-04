@@ -90,6 +90,10 @@ class MiaTheme implements Plugin
 
     protected string $cardBorderStyle = 'hairline';
 
+    protected string $infolistStyle = 'tiles';
+
+    protected string $notificationStyle = 'accent-rail';
+
     protected ?string $preset = null;
 
     /** @var array<string, array<string, mixed>> */
@@ -160,6 +164,8 @@ class MiaTheme implements Plugin
         $this->topbarStyle = $config['topbar_style'] ?? 'glass';
         $this->tableStriped = (bool) ($config['tables']['striped'] ?? false);
         $this->cardBorderStyle = (string) ($config['cards']['border_style'] ?? 'hairline');
+        $this->infolistStyle = (string) ($config['infolist_style'] ?? 'tiles');
+        $this->notificationStyle = (string) ($config['notification_style'] ?? 'accent-rail');
         $this->viteStylesheets = (array) ($config['vite_stylesheets'] ?? []);
         $this->viteBuildDirectory = $config['vite_build_directory'] ?? null;
 
@@ -253,6 +259,8 @@ class MiaTheme implements Plugin
             topbarStyle: $this->topbarStyle,
             tableStriped: $this->tableStriped,
             cardBorderStyle: $this->cardBorderStyle,
+            infolistStyle: $this->infolistStyle,
+            notificationStyle: $this->notificationStyle,
         ))->render();
 
         FilamentView::registerRenderHook(
@@ -418,6 +426,20 @@ class MiaTheme implements Plugin
     public function cardBorderStyle(string $style): static
     {
         $this->cardBorderStyle = $style;
+
+        return $this;
+    }
+
+    public function infolistStyle(string $style): static
+    {
+        $this->infolistStyle = $style;
+
+        return $this;
+    }
+
+    public function notificationStyle(string $style): static
+    {
+        $this->notificationStyle = $style;
 
         return $this;
     }
@@ -766,6 +788,8 @@ class MiaTheme implements Plugin
             topbarStyle: $this->topbarStyle,
             tableStriped: $this->tableStriped,
             cardBorderStyle: $this->cardBorderStyle,
+            infolistStyle: $this->infolistStyle,
+            notificationStyle: $this->notificationStyle,
             preset: $this->preset,
             errorPages: $this->errorPages,
         );
@@ -796,6 +820,8 @@ class MiaTheme implements Plugin
         $this->topbarStyle = $settings->topbarStyle;
         $this->tableStriped = $settings->tableStriped;
         $this->cardBorderStyle = $settings->cardBorderStyle;
+        $this->infolistStyle = $settings->infolistStyle;
+        $this->notificationStyle = $settings->notificationStyle;
         $this->errorPages = $settings->errorPages;
 
         return $this;
